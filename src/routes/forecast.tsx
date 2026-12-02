@@ -86,7 +86,7 @@ function ForecastPage() {
           <LocationSearch selectedSlug={selectedSlug} onSelect={selectLocation} />
 
           <section className="glass-panel rounded-2xl p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-brand-violet">
+            <p className="text-xs font-bold uppercase tracking-wide text-brand-flow">
               Forecast · Not Live
             </p>
             <div className="mt-2 flex flex-wrap items-end justify-between gap-4">

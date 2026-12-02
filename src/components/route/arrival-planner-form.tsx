@@ -71,7 +71,7 @@ export function ArrivalPlannerForm({
             value={form.destinationText}
             onChangeText={(text) => onChange({ destinationText: text })}
             onResolved={(place) => onChange({ destination: place })}
-            icon={<MapPin size={12} className="text-brand-violet" />}
+            icon={<MapPin size={12} className="text-brand-flow" />}
           />
         </div>
 

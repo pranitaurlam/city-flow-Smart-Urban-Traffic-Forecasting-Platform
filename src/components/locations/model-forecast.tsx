@@ -62,7 +62,7 @@ export function ModelForecastCard({ location }: { location: BengaluruLocation })
     <section className="glass-panel rounded-2xl p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-brand-violet">
+          <p className="text-xs font-bold uppercase tracking-wide text-brand-flow">
             Model Forecast · From Database
           </p>
           <h3 className="mt-1 text-lg font-extrabold">7-day congestion forecast</h3>
@@ -171,7 +171,7 @@ function ForecastChart({
               type="monotone"
               dataKey="actual"
               name="Actual"
-              stroke="var(--brand-violet)"
+              stroke="var(--brand-flow)"
               strokeWidth={1.5}
               dot={{ r: 3 }}
               connectNulls

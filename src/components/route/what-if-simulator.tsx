@@ -24,9 +24,7 @@ export function WhatIfSimulator({ baselineMin }: { baselineMin: number }) {
 
   return (
     <div className="glass-panel rounded-2xl p-5 sm:p-6">
-      <p className="text-xs font-bold uppercase tracking-wide text-brand-violet">
-        What-If Scenario
-      </p>
+      <p className="text-xs font-bold uppercase tracking-wide text-brand-flow">What-If Scenario</p>
       <p className="mt-1 text-sm text-muted-foreground">
         Toggle conditions to see how the estimate would change.
       </p>

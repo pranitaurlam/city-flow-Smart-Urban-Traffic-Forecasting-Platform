@@ -182,7 +182,7 @@ export function EventImpactCard({
     <section className="glass-panel rounded-2xl p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-violet">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-flow">
             Events on your route
           </p>
           <h3 className="mt-1 text-lg font-extrabold">Concerts, matches &amp; big events</h3>
@@ -236,7 +236,7 @@ export function EventImpactCard({
                 >
                   <div className="min-w-0">
                     <p className="flex items-center gap-1.5 text-sm font-bold">
-                      <CalendarClock className="size-4 shrink-0 text-brand-violet" />
+                      <CalendarClock className="size-4 shrink-0 text-brand-flow" />
                       {ev.event.title}
                       {ev.event.url && (
                         <a

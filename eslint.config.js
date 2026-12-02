@@ -6,7 +6,23 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi"] },
+  // Build output. ".vercel/output" and ".wrangler" hold bundled, minified JS;
+  // linting them produced ~74,000 prettier errors and made `npm run lint`
+  // take over ten minutes, which is why they are ignored alongside ".output".
+  {
+    ignores: [
+      "dist",
+      ".output",
+      ".vinxi",
+      ".vercel",
+      ".wrangler",
+      ".tanstack",
+      "node_modules",
+      // Python virtualenvs ship vendored JS (urllib3, scikit-learn) that is
+      // not ours to format.
+      "**/.venv",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

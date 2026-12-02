@@ -423,7 +423,7 @@ function EventList({
               >
                 <div className="min-w-0">
                   <p className="flex items-center gap-1.5 text-sm font-bold">
-                    <Ticket className="size-4 shrink-0 text-brand-violet" />
+                    <Ticket className="size-4 shrink-0 text-brand-flow" />
                     {e.title}
                     {e.url && (
                       <a

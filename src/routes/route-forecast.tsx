@@ -123,7 +123,7 @@ const POPULAR = [
   "indiranagar",
   "electronic-city",
 ];
-const ROUTE_COLORS = ["var(--brand-cyan)", "var(--brand-violet)", "oklch(0.6 0.01 260)"];
+const ROUTE_COLORS = ["var(--brand-cyan)", "var(--brand-flow)", "oklch(0.6 0.01 260)"];
 const TIER_ORDER: TrafficTier[] = ["Low", "Moderate", "High", "Very High"];
 
 /**
@@ -649,7 +649,7 @@ function RouteForecastPage() {
 
               <label className="block">
                 <span className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-                  <MapPin size={12} className="text-brand-violet" /> Choose destination
+                  <MapPin size={12} className="text-brand-flow" /> Choose destination
                 </span>
                 <select
                   value={destSlug}
@@ -915,7 +915,7 @@ function RouteForecastPage() {
 
               {/* 7. Future date/time selector */}
               <section className="glass-panel rounded-2xl p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-brand-violet">
+                <p className="text-xs font-bold uppercase tracking-wide text-brand-flow">
                   Forecast Date &amp; Time
                 </p>
                 <p className="mt-0.5 text-sm text-muted-foreground">When do you want to travel?</p>
