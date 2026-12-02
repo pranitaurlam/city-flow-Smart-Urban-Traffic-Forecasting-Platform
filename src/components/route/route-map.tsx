@@ -119,7 +119,7 @@ export function RouteMap({
       {destination && (
         <Marker
           position={[destination.lat, destination.lon]}
-          icon={labelIcon("B", "var(--brand-violet)")}
+          icon={labelIcon("B", "var(--brand-flow)")}
         />
       )}
       {incidents?.map((incident, i) => (

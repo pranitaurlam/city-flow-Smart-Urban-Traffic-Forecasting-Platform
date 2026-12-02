@@ -37,7 +37,7 @@ export function Mascot({
           <defs>
             <linearGradient id="flowy-body" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="var(--brand-cyan)" />
-              <stop offset="100%" stopColor="var(--brand-violet)" />
+              <stop offset="100%" stopColor="var(--brand-flow)" />
             </linearGradient>
           </defs>
           {/* exhaust puffs */}
@@ -55,7 +55,7 @@ export function Mascot({
           <ellipse cx="66" cy="86" rx="46" ry="4" fill="rgb(0 0 0 / 0.12)" />
           {/* antenna */}
           <g className="cf-antenna">
-            <line x1="74" y1="16" x2="80" y2="2" stroke="var(--brand-violet)" strokeWidth="2.5" />
+            <line x1="74" y1="16" x2="80" y2="2" stroke="var(--brand-flow)" strokeWidth="2.5" />
             <circle cx="80" cy="3" r="4" fill="oklch(0.75 0.18 15)" />
           </g>
           {/* cabin + body */}
@@ -114,7 +114,7 @@ const BUILDINGS = Array.from({ length: 26 }, (_, i) => {
   return {
     width: 34 + Math.round(r(2) * 46),
     floors,
-    tint: r(3) > 0.5 ? "var(--brand-blue)" : "var(--brand-violet)",
+    tint: r(3) > 0.5 ? "var(--brand-blue)" : "var(--brand-flow)",
     windows: Array.from({ length: floors * 2 }, (_, w) => ({
       t: `${(3 + r(10 + w) * 5).toFixed(1)}s`,
       d: `${(r(30 + w) * 6).toFixed(1)}s`,
@@ -236,7 +236,7 @@ export function Sparkles() {
         >
           <path
             d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"
-            fill="var(--brand-violet)"
+            fill="var(--brand-flow)"
           />
         </svg>
       ))}

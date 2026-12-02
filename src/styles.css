@@ -62,8 +62,16 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
+  /* Traffic-signal semantics: the palette's only accents. Green flows, amber
+     slows, red jams. Every accent on the site earns its colour from this. */
+  --color-signal-free: var(--signal-free);
+  --color-signal-slow: var(--signal-slow);
+  --color-signal-jam: var(--signal-jam);
+  /* Legacy aliases. These names predate the signal palette and no longer
+     describe their values; they resolve to signal colours so existing
+     components adopt the palette. Prefer signal-* in new code. */
   --color-brand-cyan: var(--brand-cyan);
-  --color-brand-violet: var(--brand-violet);
+  --color-brand-flow: var(--brand-flow);
   --color-brand-blue: var(--brand-blue);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -71,30 +79,30 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.975 0.015 250);
-  --foreground: oklch(0.19 0.06 258);
+  --background: oklch(0.985 0.003 260);
+  --foreground: oklch(0.205 0.02 265);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.63 0.155 162.6);
+  --primary-foreground: oklch(0.129 0.015 266.4);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.52 0.025 262.3);
   --accent: oklch(0.968 0.007 247.896);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --border: oklch(0.915 0.008 260);
+  --input: oklch(0.915 0.008 260);
+  --ring: oklch(0.63 0.155 162.6);
+  --chart-1: oklch(0.63 0.155 162.6);
+  --chart-2: oklch(0.72 0.16 72);
+  --chart-3: oklch(0.575 0.21 25);
+  --chart-4: oklch(0.6 0.09 200);
+  --chart-5: oklch(0.55 0.04 265);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -103,57 +111,63 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
-  --surface: oklch(0.99 0.008 250 / 82%);
+  --surface: oklch(0.99 0.004 260 / 82%);
   --surface-strong: oklch(1 0 0 / 94%);
-  --brand-cyan: oklch(0.73 0.16 225);
-  /* Sea green — the "violet" in the name is historical. */
-  --brand-violet: oklch(0.58 0.13 168);
-  --brand-blue: oklch(0.58 0.19 255);
-  --success: oklch(0.76 0.17 165);
-  --warning: oklch(0.8 0.17 83);
+  /* Signals, darkened for contrast against a light ground. */
+  --signal-free: oklch(0.63 0.155 162.6);
+  --signal-slow: oklch(0.72 0.16 72);
+  --signal-jam: oklch(0.575 0.21 25);
+  --brand-cyan: var(--signal-free);
+  --brand-flow: var(--signal-slow);
+  --brand-blue: var(--signal-free);
+  --success: var(--signal-free);
+  --warning: var(--signal-slow);
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
+  --background: oklch(0.129 0.015 266.4);
+  --foreground: oklch(0.969 0.007 260.7);
+  --card: oklch(0.184 0.03 265.8);
   --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
+  --popover: oklch(0.184 0.03 265.8);
   --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
+  --primary: oklch(0.815 0.177 162.6);
+  --primary-foreground: oklch(0.129 0.015 266.4);
+  --secondary: oklch(0.225 0.028 265.8);
   --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
+  --muted: oklch(0.225 0.028 265.8);
+  --muted-foreground: oklch(0.664 0.029 262.3);
+  --accent: oklch(0.26 0.03 265.8);
   --accent-foreground: oklch(0.984 0.003 247.858);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.7 0.13 168);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.815 0.177 162.6);
+  --chart-1: oklch(0.815 0.177 162.6);
+  --chart-2: oklch(0.813 0.165 75);
+  --chart-3: oklch(0.673 0.215 25);
+  --chart-4: oklch(0.72 0.1 200);
+  --chart-5: oklch(0.6 0.05 265);
+  --sidebar: oklch(0.155 0.024 266);
   --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary: oklch(0.815 0.177 162.6);
   --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent: oklch(0.225 0.028 265.8);
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-  --surface: oklch(0.2 0.05 253 / 75%);
-  --surface-strong: oklch(0.17 0.045 253 / 92%);
-  --brand-cyan: oklch(0.76 0.16 225);
-  /* Sea green, not violet — no purple in either theme. */
-  --brand-violet: oklch(0.68 0.13 168);
-  --brand-blue: oklch(0.62 0.19 255);
-  --success: oklch(0.78 0.17 165);
-  --warning: oklch(0.82 0.17 83);
+  --sidebar-ring: oklch(0.815 0.177 162.6);
+  --surface: oklch(0.184 0.03 266 / 72%);
+  --surface-strong: oklch(0.145 0.022 266 / 92%);
+  /* Signals at full strength — #00E5A0 / #FFB020 / #FF4D4D. */
+  --signal-free: oklch(0.815 0.177 162.6);
+  --signal-slow: oklch(0.813 0.165 75);
+  --signal-jam: oklch(0.673 0.215 25);
+  --brand-cyan: var(--signal-free);
+  --brand-flow: var(--signal-slow);
+  --brand-blue: var(--signal-free);
+  --success: var(--signal-free);
+  --warning: var(--signal-slow);
 }
 
 @layer base {
@@ -259,18 +273,23 @@
   font-weight: 700;
 }
 
+/* The brand gradient runs the signal sequence: free-flowing green into
+   slowing amber. Short arc, no mid-stop wash — the old cyan-to-sea-green
+   blend read as generic and is what the signal palette replaced. */
 @utility bg-gradient-brand {
-  background-image: linear-gradient(120deg, var(--brand-cyan), var(--brand-violet));
+  background-image: linear-gradient(112deg, var(--signal-free), var(--signal-slow));
 }
 
 @utility text-gradient-brand {
-  background-image: linear-gradient(100deg, var(--brand-cyan), var(--brand-violet));
+  background-image: linear-gradient(100deg, var(--signal-free) 10%, var(--signal-slow) 90%);
   background-clip: text;
   color: transparent;
 }
 
 @utility shadow-brand {
-  box-shadow: 0 12px 30px color-mix(in oklab, var(--brand-violet) 25%, transparent);
+  box-shadow:
+    0 10px 26px color-mix(in oklab, var(--signal-free) 22%, transparent),
+    0 1px 0 color-mix(in oklab, oklch(1 0 0) 8%, transparent) inset;
 }
 
 @utility glass-panel {
@@ -453,11 +472,11 @@
 @keyframes cf-glow {
   0%,
   100% {
-    box-shadow: 0 10px 28px color-mix(in oklab, var(--brand-violet) 28%, transparent);
+    box-shadow: 0 10px 28px color-mix(in oklab, var(--brand-flow) 28%, transparent);
   }
   50% {
     box-shadow:
-      0 10px 40px color-mix(in oklab, var(--brand-violet) 45%, transparent),
+      0 10px 40px color-mix(in oklab, var(--brand-flow) 45%, transparent),
       0 0 0 6px color-mix(in oklab, var(--brand-cyan) 12%, transparent);
   }
 }
@@ -477,7 +496,7 @@
   background-image: linear-gradient(
     100deg,
     var(--brand-cyan),
-    var(--brand-violet),
+    var(--brand-flow),
     var(--brand-blue),
     var(--brand-cyan)
   );
@@ -526,7 +545,7 @@
   background: radial-gradient(
     circle,
     color-mix(in oklab, var(--brand-cyan) 45%, transparent) 0%,
-    color-mix(in oklab, var(--brand-violet) 30%, transparent) 40%,
+    color-mix(in oklab, var(--brand-flow) 30%, transparent) 40%,
     transparent 70%
   );
   filter: blur(30px);
@@ -664,7 +683,7 @@
     90deg,
     transparent,
     var(--brand-cyan),
-    var(--brand-violet),
+    var(--brand-flow),
     transparent
   );
   background-size: 35% 100%;
@@ -801,7 +820,7 @@
 
 .cf-stagger .glass-panel:hover {
   border-color: color-mix(in oklab, var(--brand-cyan) 35%, transparent);
-  box-shadow: 0 18px 50px color-mix(in oklab, var(--brand-violet) 12%, transparent);
+  box-shadow: 0 18px 50px color-mix(in oklab, var(--brand-flow) 12%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1589,5 +1608,417 @@
   .cf-flag {
     transform-origin: bottom center;
     animation: cf-flag-wave 1.4s ease-in-out infinite;
+  }
+}
+
+/* ===========================================================================
+   3D city hero
+   The canvas is absolutely positioned inside .cf-city-stage. The poster
+   underneath is pure CSS, so the hero has a finished look during SSR, while
+   three.js loads, and on devices without WebGL.
+   ======================================================================== */
+
+.cf-city-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #dcecf5;
+  /* The scene is decorative; the hero copy above it carries the meaning. */
+  contain: paint;
+}
+
+.cf-city-stage__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, #05070d 0%, color-mix(in oklab, #05070d 72%, transparent) 38%, transparent 68%),
+    linear-gradient(to top, #05070d 0%, transparent 42%);
+}
+
+.cf-city-poster {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Signal-green bloom where the 3D scene's centre light sits, so the swap from
+   poster to canvas isn't a visible jump. */
+.cf-city-poster__glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  height: 70%;
+  width: 70%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--signal-free) 22%, transparent),
+    transparent 62%
+  );
+  filter: blur(42px);
+}
+
+/* Perspective ground grid, standing in for the road network. */
+.cf-city-poster__grid {
+  position: absolute;
+  inset: 38% -40% -18% -40%;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--signal-free) 20%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--signal-free) 14%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(68deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, transparent 82%);
+}
+
+.cf-city-poster__horizon {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, transparent 52%, color-mix(in oklab, #05070d 86%, transparent));
+}
+
+/* The canvas is purely decorative, so motion-sensitive visitors keep the
+   still poster and the scene renders without its camera flight. */
+@media (prefers-reduced-motion: reduce) {
+  .cf-city-poster__grid {
+    opacity: 0.5;
+  }
+}
+
+/* The hero sits on the 3D city in both themes, so its copy is pinned to the
+   light-on-dark end of the palette instead of following the theme toggle. */
+.cf-cinematic {
+  --foreground: oklch(0.969 0.007 260.7);
+  --muted-foreground: oklch(0.72 0.025 262.3);
+  --border: oklch(1 0 0 / 12%);
+  --secondary: oklch(1 0 0 / 8%);
+  --secondary-foreground: oklch(0.969 0.007 260.7);
+  --surface: oklch(0.145 0.022 266 / 58%);
+  --surface-strong: oklch(0.129 0.015 266 / 78%);
+  color: var(--foreground);
+}
+
+/* ===========================================================================
+   Landmark tour (version B)
+   One fixed canvas behind the whole page; copy panels scroll over it. Camera
+   and panels both derive from scroll position, so they never drift apart.
+   ======================================================================== */
+
+.cf-tour {
+  position: relative;
+  background: #dcecf5;
+  color: var(--foreground);
+}
+
+.cf-tour__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* The stage is absolutely positioned inside its host, which is fixed here. */
+.cf-city-stage--tour {
+  position: absolute;
+  inset: 0;
+}
+
+.cf-tour__content {
+  position: relative;
+  z-index: 1;
+}
+
+.cf-tour__nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 4vw, 3.5rem);
+  background: linear-gradient(to bottom, color-mix(in oklab, #dcecf5 92%, transparent) 15%, transparent);
+}
+
+/* Each stop is a viewport tall: that's what gives the camera room to travel
+   between landmarks at a readable pace. */
+.cf-tour__stop {
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Alternate sides so the flight doesn't feel like a slideshow in one corner. */
+.cf-tour__stop:nth-of-type(even) {
+  justify-content: flex-end;
+}
+
+.cf-tour__card {
+  display: flex;
+  max-width: 30rem;
+  flex-direction: column;
+  border: 1px solid oklch(1 0 0 / 70%);
+  border-radius: var(--radius-xl);
+  background: oklch(0.995 0.002 260 / 86%);
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  backdrop-filter: blur(18px) saturate(130%);
+  box-shadow:
+    0 24px 60px oklch(0.3 0.04 250 / 22%),
+    0 2px 0 oklch(1 0 0 / 60%) inset;
+}
+
+.cf-tour__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal-free);
+}
+
+.cf-tour__index {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  letter-spacing: 0.1em;
+}
+
+.cf-tour__title {
+  margin-top: 0.75rem;
+  font-size: clamp(2rem, 5.4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.cf-tour__heading {
+  margin-top: 0.75rem;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.cf-tour__body {
+  margin-top: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.cf-tour__coords {
+  margin-top: 1rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: color-mix(in oklab, var(--signal-free) 70%, var(--muted-foreground));
+}
+
+.cf-tour__scrollhint {
+  margin-top: 1.75rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  animation: cf-tour-hint 2.4s ease-in-out infinite;
+}
+
+@keyframes cf-tour-hint {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-tour__scrollhint {
+    animation: none;
+  }
+}
+
+/* Thin rule separating the opening copy from the first stop, and the last
+   stop from the closing call to action. */
+.cf-tour__rule {
+  margin: 1.25rem 0;
+  border: 0;
+  border-top: 1px solid oklch(0.2 0.02 265 / 14%);
+}
+
+/* ---------------------------------------------------------------------------
+   Stop rail: where you are in the twelve-stop journey. Hidden on narrow
+   screens, where the card's own NN / 12 counter carries the same information.
+   ------------------------------------------------------------------------ */
+
+.cf-rail {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.75rem);
+  top: 50%;
+  z-index: 4;
+  display: none;
+  translate: 0 -50%;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .cf-rail {
+    display: flex;
+  }
+}
+
+.cf-rail__dot {
+  position: relative;
+  display: block;
+  height: 9px;
+  width: 9px;
+  border-radius: 9999px;
+  background: oklch(0.35 0.03 258 / 38%);
+  transition:
+    background 220ms ease,
+    scale 220ms ease;
+}
+
+.cf-rail__dot.is-active {
+  background: var(--signal-free);
+  scale: 1.45;
+  box-shadow: 0 0 14px color-mix(in oklab, var(--signal-free) 70%, transparent);
+}
+
+/* Name appears on hover, or for the stop you're on. */
+.cf-rail__label {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  translate: 6px -50%;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  background: oklch(0.2 0.02 265 / 92%);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--foreground);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    translate 200ms ease;
+}
+
+.cf-rail__dot:hover .cf-rail__label,
+.cf-rail__dot.is-active .cf-rail__label {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* Smooth jumps when a rail dot is clicked. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.cf-tour) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Daylight tour. The 3D scene is a midday sky, so the page runs on the light
+   end of the palette regardless of the theme toggle — dark copy on near-white
+   glass, with the signal colours kept for accents.
+   ------------------------------------------------------------------------ */
+.cf-daylight {
+  --foreground: oklch(0.205 0.02 265);
+  --muted-foreground: oklch(0.47 0.025 262);
+  --border: oklch(0.2 0.02 265 / 14%);
+  --secondary: oklch(0.2 0.02 265 / 7%);
+  --secondary-foreground: oklch(0.205 0.02 265);
+  --surface: oklch(1 0 0 / 82%);
+  --surface-strong: oklch(1 0 0 / 94%);
+  /* Signals darkened for contrast against white glass. */
+  --signal-free: oklch(0.6 0.15 162.6);
+  --signal-slow: oklch(0.66 0.15 70);
+  --signal-jam: oklch(0.56 0.21 25);
+  color: var(--foreground);
+}
+
+/* The poster stands in for a daylight sky while three.js loads. */
+.cf-city-poster__glow {
+  background: radial-gradient(circle, oklch(1 0 0 / 55%), transparent 64%);
+}
+
+.cf-city-poster__grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, #4a4e55 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, #4a4e55 14%, transparent) 1px, transparent 1px);
+}
+
+.cf-city-poster__horizon {
+  background: linear-gradient(to bottom, #5fa8dc 0%, #dcecf5 52%, #7c9460 52%, #6f8a53 100%);
+}
+
+/* ---------------------------------------------------------------------------
+   Red-light hold notice. The rider stops at red even while the reader keeps
+   scrolling, so the page says why rather than appearing stuck.
+   ------------------------------------------------------------------------ */
+
+.cf-signal {
+  position: fixed;
+  left: 50%;
+  top: 4.5rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  translate: -50% -0.5rem;
+  border: 1px solid oklch(1 0 0 / 60%);
+  border-radius: 9999px;
+  background: oklch(0.129 0.015 266 / 88%);
+  padding: 0.5rem 1rem 0.5rem 0.8rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: oklch(0.969 0.007 260.7);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    translate 220ms ease;
+}
+
+.cf-signal.is-holding {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.cf-signal__lamp {
+  height: 0.6rem;
+  width: 0.6rem;
+  border-radius: 9999px;
+  background: #ff4d4d;
+  box-shadow: 0 0 10px #ff4d4d;
+  animation: cf-signal-pulse 1s ease-in-out infinite;
+}
+
+@keyframes cf-signal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-signal__lamp {
+    animation: none;
   }
 }

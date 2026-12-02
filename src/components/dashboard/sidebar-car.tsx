@@ -114,7 +114,7 @@ export function SidebarCar() {
           <defs>
             <linearGradient id="sidebar-car-body" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="var(--brand-cyan)" />
-              <stop offset="100%" stopColor="var(--brand-violet)" />
+              <stop offset="100%" stopColor="var(--brand-flow)" />
             </linearGradient>
           </defs>
           <ellipse cx="60" cy="86" rx="42" ry="4" fill="rgb(0 0 0 / 0.12)" />
