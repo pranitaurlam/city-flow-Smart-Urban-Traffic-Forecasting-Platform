@@ -2022,3 +2022,13 @@
     animation: none;
   }
 }
+
+/* Entry point to the 3D ride, in the landing hero. */
+.cf-ride-cta {
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px color-mix(in oklab, var(--signal-free) 10%, transparent);
+}
+
+.cf-ride-cta:hover {
+  box-shadow: 0 10px 30px color-mix(in oklab, var(--signal-free) 20%, transparent);
+}
