@@ -168,10 +168,23 @@
   }
 }
 
-/* The landing page holds a single screen when the viewport is both wide and
-   tall enough for its content. Shorter or narrower viewports scroll normally,
-   so nothing is ever clipped. 100svh keeps mobile browser chrome out of it. */
+/* Problem cards in the About section warm to red on hover, matching their
+   icons: these are the pain points, not the features. */
+.cf-problem-card:hover {
+  border-color: color-mix(in oklab, var(--destructive) 55%, transparent);
+  background: color-mix(in oklab, var(--destructive) 12%, var(--surface));
+  box-shadow: 0 12px 30px color-mix(in oklab, var(--destructive) 20%, transparent);
+}
+
+/* The landing page root scrolls: a first screen, then the project story. */
 .cf-onepage {
+  overflow-x: clip;
+}
+
+/* The first screen holds a single viewport when it is both wide and tall
+   enough for its content. Shorter or narrower viewports let it grow, so
+   nothing is ever clipped. 100svh keeps mobile browser chrome out of it. */
+.cf-screen {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -179,7 +192,7 @@
 }
 
 @media (min-width: 1024px) and (min-height: 680px) {
-  .cf-onepage {
+  .cf-screen {
     height: 100svh;
     min-height: 0;
     overflow: hidden;
@@ -587,6 +600,10 @@
   }
   .cf-ping {
     animation: cf-ping 1.8s ease-out infinite;
+  }
+  /* The scroll cue under the first screen nudges downward. */
+  .cf-nudge {
+    animation: cf-bob 2.4s ease-in-out infinite;
   }
 
   /* Sections below the fold fade up as they scroll into view, where the
