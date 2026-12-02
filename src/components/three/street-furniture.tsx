@@ -7,7 +7,6 @@
  * police stand at junctions directing traffic. Each junction's signal is
  * seeded from its index, so they aren't all in lockstep.
  */
-import { useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -22,6 +21,7 @@ import {
   type TruckKey,
 } from "./model-catalog";
 import { ROAD } from "./route-road";
+import { useModel } from "./use-model";
 import { aspectAt } from "./traffic-signals";
 
 const SIGNAL_RED = "#ff4d4d";
@@ -383,8 +383,7 @@ function truckFor(_kind: VehicleKind): TruckKey {
  */
 export function Vehicle({ kind }: { kind: VehicleKind }) {
   const model = kind === "truck" ? TRUCKS[truckFor(kind)] : CARS[carFor(kind)];
-  const { scene } = useGLTF(model.url);
-  const object = useMemo(() => scene.clone(true), [scene]);
+  const object = useModel(model.url);
   const scale = fitToLength(model, kind === "truck" ? TRUCK_LENGTH : CAR_LENGTH);
 
   return (

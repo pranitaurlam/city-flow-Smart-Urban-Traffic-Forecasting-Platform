@@ -9,12 +9,12 @@
  * and client agree. Walkers move along looping paths; the rest is static,
  * which keeps a few hundred figures affordable.
  */
-import { useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { TREES, fitToHeight } from "./model-catalog";
+import { useModel } from "./use-model";
 
 /** Clothing, picked to read as a crowd rather than a uniform. */
 const SHIRTS = [
@@ -180,8 +180,9 @@ function Bench() {
  */
 function Tree({ kind, height }: { kind: number; height: number }) {
   const model = TREES[kind % TREES.length] ?? TREES[0]!;
-  const { scene } = useGLTF(model.url);
-  const object = useMemo(() => scene.clone(true), [scene]);
+  // 76 trees in one clearing: they read as a canopy without each one also
+  // being drawn into the shadow map.
+  const object = useModel(model.url, { castShadow: false });
   const { scale } = fitToHeight(model, height);
 
   return (

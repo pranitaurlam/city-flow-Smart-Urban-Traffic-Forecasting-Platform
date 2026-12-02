@@ -7,13 +7,13 @@
  * behind and above — a chase shot rather than a free-flying camera, so the
  * journey reads as one continuous ride from one landmark to the next.
  */
-import { useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { BIKE_LENGTH, MOTORCYCLE, MOTORCYCLE_WHEELS, fitToLength } from "./model-catalog";
 import { ROAD } from "./route-road";
+import { useModel } from "./use-model";
 import { aspectAt } from "./traffic-signals";
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -44,20 +44,7 @@ function Motorbike({
   frontWheel: React.RefObject<THREE.Object3D | null>;
   rearWheel: React.RefObject<THREE.Object3D | null>;
 }) {
-  const { scene } = useGLTF(MOTORCYCLE.url);
-
-  // One clone per mount: the cached scene is shared, so mutating it directly
-  // would move every other user of the same model.
-  const model = useMemo(() => {
-    const copy = scene.clone(true);
-    copy.traverse((node) => {
-      if ((node as THREE.Mesh).isMesh) {
-        node.castShadow = false;
-        node.receiveShadow = false;
-      }
-    });
-    return copy;
-  }, [scene]);
+  const model = useModel(MOTORCYCLE.url);
 
   // Hand the wheel nodes back out so the rig can turn them.
   useLayoutEffect(() => {

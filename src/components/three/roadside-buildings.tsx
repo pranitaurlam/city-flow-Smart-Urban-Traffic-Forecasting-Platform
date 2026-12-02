@@ -11,12 +11,12 @@
  *   - a run is suppressed near each junction, leaving the landmark its clearing
  *   - a run is suppressed near each landmark platform, so no tower lands on one
  */
-import { useGLTF } from "@react-three/drei";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { BUILDINGS, fitToHeight } from "./model-catalog";
 import { ROAD } from "./route-road";
+import { useModel } from "./use-model";
 
 /** Facade colours — muted concrete and glass, with the odd painted block. */
 const FACADES = ["#8d9099", "#9aa0a8", "#7d838c", "#a7a39b", "#6f757e", "#b0aca3", "#879099"];
@@ -200,8 +200,7 @@ export function planBuildings({
  */
 function Building({ site }: { site: BuildingSite }) {
   const { width, depth, height, panels, url, scale } = site;
-  const { scene } = useGLTF(url);
-  const object = useMemo(() => scene.clone(true), [scene]);
+  const object = useModel(url);
 
   return (
     <group position={site.position} rotation={[0, site.heading, 0]}>

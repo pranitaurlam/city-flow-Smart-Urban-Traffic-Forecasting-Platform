@@ -16,16 +16,17 @@
  */
 import { useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, HueSaturation, SMAA, Vignette } from "@react-three/postprocessing";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 import { LANDMARKS, TOUR_RADIUS } from "./landmarks";
-import { PRELOAD_URLS } from "./model-catalog";
+import { PRELOAD_URLS, TREES, fitToHeight } from "./model-catalog";
 import { Landmarks, type LandmarkPlacement } from "./landmark-models";
 import { Rider } from "./rider";
 import { RoadsideBuildings, planBuildings } from "./roadside-buildings";
 import { ROAD, buildCentreDashes, buildRibbon, buildZebra, halfWidthAt } from "./route-road";
+import { useModel } from "./use-model";
 import {
   Barricade,
   Cones,
@@ -41,15 +42,28 @@ import {
 export const LANDMARK_PLATFORM = 8;
 export const LANDMARK_SCALE = 1.25;
 
-const SKY_TOP = "#5fa8dc";
-const SKY_HORIZON = "#dcecf5";
+/* Late afternoon rather than flat midday: a warm key light and long shadows
+   read as a real time of day, and give the models form. */
+const SKY_TOP = "#4e93cf";
+const SKY_HORIZON = "#cfe3ef";
+const SKY_WARM = "#ffd9a8";
+const SUN_COLOUR = "#ffe0b2";
+
+/** Sun position relative to the rider. Low and to one side, for long shadows. */
+const SUN_OFFSET = new THREE.Vector3(-58, 48, 34);
 
 /* ------------------------------------------------------------------ *
  * Sky
  * ------------------------------------------------------------------ */
 
-/** Gradient sky dome. Cheaper than a physical sky and easier to key colours to. */
-function Sky() {
+/**
+ * Sky dome.
+ *
+ * A two-stop gradient read as flat paper, so this adds the things that make a
+ * real sky: a warm band at the horizon, a sun disc with a falloff glow around
+ * it, and a slight desaturation towards the haze. Still one draw call.
+ */
+function Sky({ sunDirection }: { sunDirection: THREE.Vector3 }) {
   const material = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -58,6 +72,8 @@ function Sky() {
         uniforms: {
           top: { value: new THREE.Color(SKY_TOP) },
           horizon: { value: new THREE.Color(SKY_HORIZON) },
+          warm: { value: new THREE.Color(SKY_WARM) },
+          sun: { value: sunDirection.clone().normalize() },
         },
         vertexShader: `
           varying vec3 vWorld;
@@ -70,21 +86,87 @@ function Sky() {
           varying vec3 vWorld;
           uniform vec3 top;
           uniform vec3 horizon;
+          uniform vec3 warm;
+          uniform vec3 sun;
           void main() {
-            // Blend on height, easing so the horizon band stays tight.
-            float h = clamp(normalize(vWorld).y, 0.0, 1.0);
-            gl_FragColor = vec4(mix(horizon, top, pow(h, 0.55)), 1.0);
+            vec3 dir = normalize(vWorld);
+            float h = clamp(dir.y, 0.0, 1.0);
+
+            // Zenith to horizon, eased so the gradient tightens near the ground.
+            vec3 col = mix(horizon, top, pow(h, 0.42));
+
+            // Warm band sitting on the horizon.
+            col = mix(col, warm, pow(1.0 - h, 7.0) * 0.85);
+
+            // Sun: a soft bloom, then a hard disc inside it.
+            float d = max(dot(dir, sun), 0.0);
+            col += warm * pow(d, 220.0) * 1.4;
+            col += warm * pow(d, 9.0) * 0.18;
+
+            gl_FragColor = vec4(col, 1.0);
           }
         `,
       }),
-    [],
+    [sunDirection],
   );
   useLayoutEffect(() => () => material.dispose(), [material]);
 
   return (
-    <mesh material={material} scale={[1, 1, 1]}>
+    <mesh material={material} renderOrder={-1}>
       <sphereGeometry args={[TOUR_RADIUS + 260, 32, 20]} />
     </mesh>
+  );
+}
+
+/**
+ * The sun, and the shadow camera that follows the rider.
+ *
+ * A single directional light covering the whole 600-unit route would need a
+ * vast shadow frustum and the map would be mush. Instead the light tracks the
+ * rider with a tight frustum, so the shadows near the camera stay sharp.
+ */
+function SunLight({
+  progress,
+  curve,
+}: {
+  progress: React.RefObject<number>;
+  curve: THREE.Curve<THREE.Vector3>;
+}) {
+  const light = useRef<THREE.DirectionalLight>(null);
+  const focus = useMemo(() => new THREE.Vector3(), []);
+  const target = useMemo(() => new THREE.Object3D(), []);
+
+  useFrame(() => {
+    const node = light.current;
+    if (!node) return;
+    curve.getPointAt(Math.min(1, Math.max(0, progress.current ?? 0)), focus);
+    // Keep the light a fixed offset from the rider so the frustum is always
+    // centred on what is actually on screen.
+    node.position.set(focus.x + SUN_OFFSET.x, SUN_OFFSET.y, focus.z + SUN_OFFSET.z);
+    target.position.copy(focus);
+    target.updateMatrixWorld();
+  });
+
+  return (
+    <>
+      <primitive object={target} />
+      <directionalLight
+        ref={light}
+        target={target}
+        intensity={2.6}
+        color={SUN_COLOUR}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0006}
+        shadow-normalBias={0.035}
+        shadow-camera-near={1}
+        shadow-camera-far={190}
+        shadow-camera-left={-62}
+        shadow-camera-right={62}
+        shadow-camera-top={62}
+        shadow-camera-bottom={-62}
+      />
+    </>
   );
 }
 
@@ -183,28 +265,28 @@ function Road({ curve, junctionT }: { curve: THREE.Curve<THREE.Vector3>; junctio
   return (
     <group>
       {/* Grass verge either side, so the road isn't floating on bare ground */}
-      <mesh geometry={verge}>
+      <mesh geometry={verge} receiveShadow>
         <meshStandardMaterial color="#6f8a53" roughness={0.95} />
       </mesh>
-      <mesh geometry={surface}>
+      <mesh geometry={surface} receiveShadow>
         <meshStandardMaterial color="#4a4e55" roughness={0.88} metalness={0.04} />
       </mesh>
-      <mesh geometry={kerbLeft}>
+      <mesh geometry={kerbLeft} receiveShadow>
         <meshStandardMaterial color="#c9cdd4" roughness={0.8} />
       </mesh>
-      <mesh geometry={kerbRight}>
+      <mesh geometry={kerbRight} receiveShadow>
         <meshStandardMaterial color="#c9cdd4" roughness={0.8} />
       </mesh>
-      <mesh geometry={dividerLeft}>
+      <mesh geometry={dividerLeft} receiveShadow>
         <meshStandardMaterial color="#f0f3f7" roughness={0.6} />
       </mesh>
-      <mesh geometry={dividerRight}>
+      <mesh geometry={dividerRight} receiveShadow>
         <meshStandardMaterial color="#f0f3f7" roughness={0.6} />
       </mesh>
-      <mesh geometry={edgeLeft}>
+      <mesh geometry={edgeLeft} receiveShadow>
         <meshStandardMaterial color="#e9edf2" roughness={0.65} />
       </mesh>
-      <mesh geometry={edgeRight}>
+      <mesh geometry={edgeRight} receiveShadow>
         <meshStandardMaterial color="#e9edf2" roughness={0.65} />
       </mesh>
     </group>
@@ -281,7 +363,7 @@ function Junctions({
   return (
     <group>
       {zebras.map((geometry, i) => (
-        <mesh key={i} geometry={geometry}>
+        <mesh key={i} geometry={geometry} receiveShadow>
           <meshStandardMaterial color="#f2f5f8" roughness={0.6} />
         </mesh>
       ))}
@@ -366,6 +448,112 @@ function StreetLights({ curve }: { curve: THREE.Curve<THREE.Vector3> }) {
           <StreetLight />
         </group>
       ))}
+    </group>
+  );
+}
+
+/**
+ * Trees down both verges, between the kerb and the buildings.
+ *
+ * Bengaluru's arterial roads are tree-lined, and a bare grass verge is the
+ * main thing that made the open stretches read as a game level rather than a
+ * city. Planted on the same rules as everything else: clear of the junctions,
+ * and offset from the lamp posts so a trunk never grows through one.
+ */
+function VergeTrees({
+  curve,
+  junctionT,
+}: {
+  curve: THREE.Curve<THREE.Vector3>;
+  junctionT: number[];
+}) {
+  const planted = useMemo(() => {
+    let seed = 24601;
+    const rand = () => {
+      seed = (seed * 48271) % 2147483647;
+      return seed / 2147483647;
+    };
+
+    const point = new THREE.Vector3();
+    const tangent = new THREE.Vector3();
+    const side = new THREE.Vector3();
+    const up = new THREE.Vector3(0, 1, 0);
+    const length = curve.getLength();
+
+    const SPACING = 13;
+    const JUNCTION_CLEARANCE = 15;
+    /** Lamp posts sit on a 21-unit pitch; keep clear of them. */
+    const LAMP_PITCH = 21;
+    const LAMP_CLEARANCE = 5;
+
+    const out: {
+      key: string;
+      position: [number, number, number];
+      kind: number;
+      height: number;
+    }[] = [];
+
+    const count = Math.floor(length / SPACING);
+    for (let i = 0; i < count; i += 1) {
+      const along = i * SPACING;
+      const t = along / length;
+      if (t >= 1) break;
+
+      const nearestJunction = junctionT.reduce(
+        (best, jt) => Math.min(best, Math.abs(jt - t) * length),
+        Infinity,
+      );
+      if (nearestJunction < JUNCTION_CLEARANCE) continue;
+
+      // Distance to the nearest lamp post on the same pitch.
+      const lampGap = Math.abs(((along + LAMP_PITCH / 2) % LAMP_PITCH) - LAMP_PITCH / 2);
+
+      curve.getPointAt(t, point);
+      curve.getTangentAt(t, tangent);
+      side.crossVectors(tangent, up).normalize();
+
+      for (const sign of [-1, 1]) {
+        // The lamp posts are only on the left verge.
+        if (sign === -1 && lampGap < LAMP_CLEARANCE) continue;
+        if (rand() > 0.82) continue;
+
+        const lateral = (11.5 + rand() * 1.8) * sign;
+        out.push({
+          key: `${i}:${sign}`,
+          position: [point.x + side.x * lateral, ROAD.surfaceY, point.z + side.z * lateral],
+          kind: Math.floor(rand() * 3),
+          height: 5.5 + rand() * 4,
+        });
+      }
+    }
+    return out;
+  }, [curve, junctionT]);
+
+  return (
+    <group>
+      {planted.map((tree) => (
+        <VergeTree key={tree.key} position={tree.position} kind={tree.kind} height={tree.height} />
+      ))}
+    </group>
+  );
+}
+
+/** One verge tree, scaled to a real height from the catalogue. */
+function VergeTree({
+  position,
+  kind,
+  height,
+}: {
+  position: [number, number, number];
+  kind: number;
+  height: number;
+}) {
+  const model = TREES[kind % TREES.length] ?? TREES[0]!;
+  const object = useModel(model.url);
+  const { scale } = fitToHeight(model, height);
+  return (
+    <group position={position} scale={scale}>
+      <primitive object={object} />
     </group>
   );
 }
@@ -512,7 +700,7 @@ export default function TourScene({
 
   useLayoutEffect(() => {
     // Daylight haze: pale, and far enough out that the road ahead stays clear.
-    scene.fog = new THREE.Fog(SKY_HORIZON, 95, 420);
+    scene.fog = new THREE.Fog(SKY_HORIZON, 110, 460);
     scene.background = new THREE.Color(SKY_HORIZON);
     return () => {
       scene.fog = null;
@@ -521,24 +709,26 @@ export default function TourScene({
 
   return (
     <>
-      <Sky />
+      <Sky sunDirection={SUN_OFFSET} />
       <StopWatcher progress={progress} onStopChange={setActiveStop} />
 
-      {/* Midday sun, slightly off-axis so the models get a readable shaded side. */}
-      <hemisphereLight args={[SKY_TOP, "#8a9a72", 1.15]} />
-      <directionalLight position={[60, 90, 40]} intensity={2.1} color="#fff6e2" />
-      {/* Weak fill from the opposite side to keep shadowed faces from going flat. */}
-      <directionalLight position={[-50, 40, -30]} intensity={0.45} color="#cfe2f0" />
+      {/* Sky and ground bounce. Keeps shadowed faces coloured rather than black. */}
+      <hemisphereLight args={[SKY_TOP, "#7d8a60", 0.95]} />
+      {/* The key light, tracking the rider so its shadow map stays sharp. */}
+      <SunLight progress={progress} curve={curve} />
+      {/* Cool fill from the opposite side, so shade reads as shade and not void. */}
+      <directionalLight position={[70, 36, -40]} intensity={0.38} color="#bcd8ee" />
 
       {/* Ground plane, a touch greener than the verge so the horizon reads. */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
         <circleGeometry args={[TOUR_RADIUS + 180, 72]} />
-        <meshStandardMaterial color="#7c9460" roughness={0.98} />
+        <meshStandardMaterial color="#7f9663" roughness={0.98} />
       </mesh>
 
       <RoadsideBuildings sites={buildingSites} />
       <Road curve={curve} junctionT={junctionT} />
       <StreetLights curve={curve} />
+      <VergeTrees curve={curve} junctionT={junctionT} />
       <Junctions curve={curve} reducedMotion={reducedMotion} />
       <ParkedCars curve={curve} junctionT={junctionT} />
       <RoadTraffic
@@ -556,10 +746,16 @@ export default function TourScene({
         onHoldChange={onHoldChange}
       />
 
-      <EffectComposer enableNormalPass={false}>
+      <EffectComposer enableNormalPass={false} multisampling={0}>
         {/* Gentle in daylight: only the signal lamps and chrome should bloom. */}
-        <Bloom intensity={0.42} luminanceThreshold={0.82} luminanceSmoothing={0.26} mipmapBlur />
-        <Vignette offset={0.36} darkness={0.3} />
+        <Bloom intensity={0.5} luminanceThreshold={0.78} luminanceSmoothing={0.3} mipmapBlur />
+        {/* A little extra saturation, since ACES pulls colour out of midtones. */}
+        <HueSaturation saturation={0.12} />
+        <Vignette offset={0.32} darkness={0.34} />
+        {/* Last in the chain: edges, after everything else has been composited.
+            The canvas runs with MSAA off, so without this the kerbs and
+            lamp posts crawl with jaggies. */}
+        <SMAA />
       </EffectComposer>
     </>
   );
