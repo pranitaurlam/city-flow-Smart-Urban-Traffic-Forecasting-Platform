@@ -158,7 +158,7 @@ function CityDashboard() {
   const traffic = trafficQuery.data;
 
   const forecast = useMemo(() => tomorrowPeakForecast(target), [target]);
-  const hourly = useMemo(() => buildHourly(target.basePeakVolume), [target.basePeakVolume]);
+  const hourly = useMemo(() => buildHourly(target.basePeakVolume, target), [target]);
   const history = bangaloreTrafficHistory[target.slug];
 
   const currentVolume = traffic?.volume ?? Math.round(target.basePeakVolume * 0.6);

@@ -188,7 +188,7 @@ function Showcase() {
           }}
           className="cf-map__panel"
         >
-          <div className="cf-card cf-card--wide">
+          <div className="cf-map-card cf-map-card--wide">
             <p className="cf-kicker">Bengaluru · arterial network</p>
             <h1 className="cf-title">
               The roads are the
@@ -234,7 +234,7 @@ function Showcase() {
               }}
               className="cf-map__panel"
             >
-              <div className="cf-card">
+              <div className="cf-map-card">
                 <p className="cf-kicker">
                   <span
                     className="cf-dot"
@@ -276,7 +276,7 @@ function Showcase() {
         })}
 
         <footer className="cf-map__footer">
-          <div className="cf-card cf-card--wide">
+          <div className="cf-map-card cf-map-card--wide">
             <h2 className="cf-heading">Know the road before you take it.</h2>
             <p className="cf-body">
               Forecasts come from historical traffic, weather and calendar data. They are not live

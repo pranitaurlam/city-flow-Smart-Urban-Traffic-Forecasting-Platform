@@ -604,7 +604,7 @@
     animation: cf-twinkle var(--t, 4s) ease-in-out infinite;
     animation-delay: var(--d, 0s);
   }
-  .cf-card {
+  .cf-map-card {
     animation:
       cf-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both,
       cf-bob 7s ease-in-out infinite;
@@ -2101,7 +2101,7 @@
   justify-content: flex-end;
 }
 
-.cf-card {
+.cf-map-card {
   max-width: 27rem;
   border: 1px solid oklch(1 0 0 / 11%);
   border-radius: var(--radius-xl);
@@ -2111,7 +2111,7 @@
   box-shadow: 0 28px 70px oklch(0 0 0 / 60%);
 }
 
-.cf-card--wide {
+.cf-map-card--wide {
   max-width: 34rem;
 }
 
@@ -2384,8 +2384,8 @@
     justify-content: flex-start;
   }
 
-  .cf-card,
-  .cf-card--wide {
+  .cf-map-card,
+  .cf-map-card--wide {
     max-width: 100%;
     width: 100%;
     padding: 1rem 1.1rem 1.15rem;
@@ -2462,8 +2462,8 @@
     padding-right: max(0.75rem, env(safe-area-inset-right));
   }
 
-  .cf-card,
-  .cf-card--wide {
+  .cf-map-card,
+  .cf-map-card--wide {
     max-width: 22rem;
     max-height: 80svh;
   }
