@@ -6,9 +6,9 @@
  * the geometry here is the real arterial network from OpenStreetMap, and the
  * numbers on it come live from the CityFlow API.
  *
- * Nothing in this scene is invented: 3,248 road ways from OSM, nine corridors
- * at their true coordinates, and congestion figures measured from 8,936
- * records.
+ * Nothing in this scene is invented: 3,248 road ways from OSM, eight corridors
+ * at their true coordinates, congestion and speed figures measured from the
+ * CityFlow dataset, and traffic that moves at those measured speeds.
  *
  * Imports three.js — client-only.
  */
@@ -24,6 +24,7 @@ import {
   type AreaStats,
   type RoadNetwork,
 } from "./city-data";
+import { TrafficFlow } from "./traffic-flow";
 
 const GROUND = "#070b12";
 const ROAD_BASE = "#1b3a57";
@@ -201,7 +202,8 @@ function CorridorColumns({
     node.children.forEach((child, i) => {
       const halo = child.children[2];
       if (!halo) return;
-      const on = i === active;
+      // Panel 0 is the opening screen, so corridor i is panel i + 1.
+      const on = i === active - 1;
       const scale = on ? 1 + Math.sin(t * 2.2) * 0.12 : 1;
       halo.scale.setScalar(scale);
       const material = (halo as THREE.Mesh).material as THREE.MeshBasicMaterial;
@@ -351,6 +353,8 @@ export default function NetworkScene({
       <RoadNetworkLines network={network} />
       <CorridorRoads network={network} stats={stats} />
       <CorridorColumns stats={stats} active={active} reducedMotion={reducedMotion} />
+      {/* The traffic itself, moving at the speeds the dataset measured. */}
+      <TrafficFlow network={network} areas={areas} reducedMotion={reducedMotion} />
 
       <EffectComposer enableNormalPass={false} multisampling={0}>
         <Bloom intensity={1.15} luminanceThreshold={0.12} luminanceSmoothing={0.4} mipmapBlur />
