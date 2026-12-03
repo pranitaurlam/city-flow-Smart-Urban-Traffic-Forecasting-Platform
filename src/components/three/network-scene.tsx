@@ -27,8 +27,9 @@ import {
 import { CorridorLandmarks } from "./corridor-landmarks";
 import { TrafficFlow } from "./traffic-flow";
 
-const GROUND = "#070b12";
-const ROAD_BASE = "#1b3a57";
+const GROUND = "#050806";
+// Sea green, dark: the network sits quietly until congestion colours it.
+const ROAD_BASE = "#1d5c45";
 
 /* ------------------------------------------------------------------ *
  * The road network

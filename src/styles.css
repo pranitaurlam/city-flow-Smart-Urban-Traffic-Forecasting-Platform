@@ -64,6 +64,8 @@
   --color-surface-strong: var(--surface-strong);
   /* Traffic-signal semantics: the palette's only accents. Green flows, amber
      slows, red jams. Every accent on the site earns its colour from this. */
+  --color-brand-sea: var(--brand-sea);
+  --color-brand-sea-deep: var(--brand-sea-deep);
   --color-signal-free: var(--signal-free);
   --color-signal-slow: var(--signal-slow);
   --color-signal-jam: var(--signal-jam);
@@ -79,26 +81,26 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.985 0.003 260);
-  --foreground: oklch(0.205 0.02 265);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0.012 160);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.63 0.155 162.6);
+  --primary: oklch(0.569 0.119 154.9);
   --primary-foreground: oklch(0.129 0.015 266.4);
-  --secondary: oklch(0.968 0.007 247.896);
+  --secondary: oklch(0.965 0.012 158);
   --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.52 0.025 262.3);
-  --accent: oklch(0.968 0.007 247.896);
+  --muted: oklch(0.965 0.012 158);
+  --muted-foreground: oklch(0.49 0.018 158);
+  --accent: oklch(0.955 0.018 158);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.915 0.008 260);
-  --input: oklch(0.915 0.008 260);
-  --ring: oklch(0.63 0.155 162.6);
-  --chart-1: oklch(0.63 0.155 162.6);
+  --border: oklch(0.912 0.012 158);
+  --input: oklch(0.912 0.012 158);
+  --ring: oklch(0.569 0.119 154.9);
+  --chart-1: oklch(0.569 0.119 154.9);
   --chart-2: oklch(0.72 0.16 72);
   --chart-3: oklch(0.575 0.21 25);
   --chart-4: oklch(0.6 0.09 200);
@@ -111,10 +113,14 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
-  --surface: oklch(0.99 0.004 260 / 82%);
-  --surface-strong: oklch(1 0 0 / 94%);
+  --surface: oklch(1 0 0 / 86%);
+  --surface-strong: oklch(1 0 0 / 96%);
+  /* Sea green: the brand colour in both themes. */
+  --brand-sea: oklch(0.569 0.119 154.9);
+  --brand-sea-deep: oklch(0.474 0.1 157);
+
   /* Signals, darkened for contrast against a light ground. */
-  --signal-free: oklch(0.63 0.155 162.6);
+  --signal-free: oklch(0.569 0.119 154.9);
   --signal-slow: oklch(0.72 0.16 72);
   --signal-jam: oklch(0.575 0.21 25);
   --brand-cyan: var(--signal-free);
@@ -125,42 +131,46 @@
 }
 
 .dark {
-  --background: oklch(0.129 0.015 266.4);
-  --foreground: oklch(0.969 0.007 260.7);
-  --card: oklch(0.184 0.03 265.8);
+  --background: oklch(0.09 0 0);
+  --foreground: oklch(0.975 0.004 158);
+  --card: oklch(0.155 0.012 158);
   --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.184 0.03 265.8);
+  --popover: oklch(0.155 0.012 158);
   --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.815 0.177 162.6);
-  --primary-foreground: oklch(0.129 0.015 266.4);
-  --secondary: oklch(0.225 0.028 265.8);
+  --primary: oklch(0.684 0.144 155);
+  --primary-foreground: oklch(0.09 0 0);
+  --secondary: oklch(0.2 0.015 158);
   --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.225 0.028 265.8);
-  --muted-foreground: oklch(0.664 0.029 262.3);
-  --accent: oklch(0.26 0.03 265.8);
+  --muted: oklch(0.2 0.015 158);
+  --muted-foreground: oklch(0.7 0.018 158);
+  --accent: oklch(0.235 0.02 158);
   --accent-foreground: oklch(0.984 0.003 247.858);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.815 0.177 162.6);
-  --chart-1: oklch(0.815 0.177 162.6);
+  --ring: oklch(0.684 0.144 155);
+  --chart-1: oklch(0.72 0.148 157);
   --chart-2: oklch(0.813 0.165 75);
   --chart-3: oklch(0.673 0.215 25);
   --chart-4: oklch(0.72 0.1 200);
   --chart-5: oklch(0.6 0.05 265);
-  --sidebar: oklch(0.155 0.024 266);
+  --sidebar: oklch(0.125 0.01 158);
   --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.815 0.177 162.6);
+  --sidebar-primary: oklch(0.684 0.144 155);
   --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.225 0.028 265.8);
+  --sidebar-accent: oklch(0.2 0.015 158);
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.815 0.177 162.6);
-  --surface: oklch(0.184 0.03 266 / 72%);
-  --surface-strong: oklch(0.145 0.022 266 / 92%);
-  /* Signals at full strength — #00E5A0 / #FFB020 / #FF4D4D. */
-  --signal-free: oklch(0.815 0.177 162.6);
+  --sidebar-ring: oklch(0.684 0.144 155);
+  --surface: oklch(0.155 0.012 158 / 76%);
+  --surface-strong: oklch(0.115 0.008 158 / 94%);
+  /* Sea green, lifted so it reads against black. */
+  --brand-sea: oklch(0.684 0.144 155);
+  --brand-sea-deep: oklch(0.569 0.119 154.9);
+
+  /* Signals: amber and red stay, they carry congestion meaning. */
+  --signal-free: oklch(0.72 0.148 157);
   --signal-slow: oklch(0.813 0.165 75);
   --signal-jam: oklch(0.673 0.215 25);
   --brand-cyan: var(--signal-free);
@@ -277,18 +287,18 @@
    slowing amber. Short arc, no mid-stop wash — the old cyan-to-sea-green
    blend read as generic and is what the signal palette replaced. */
 @utility bg-gradient-brand {
-  background-image: linear-gradient(112deg, var(--signal-free), var(--signal-slow));
+  background-image: linear-gradient(112deg, var(--brand-sea-deep), var(--brand-sea));
 }
 
 @utility text-gradient-brand {
-  background-image: linear-gradient(100deg, var(--signal-free) 10%, var(--signal-slow) 90%);
+  background-image: linear-gradient(100deg, var(--brand-sea-deep) 10%, var(--brand-sea) 90%);
   background-clip: text;
   color: transparent;
 }
 
 @utility shadow-brand {
   box-shadow:
-    0 10px 26px color-mix(in oklab, var(--signal-free) 22%, transparent),
+    0 10px 26px color-mix(in oklab, var(--brand-sea) 22%, transparent),
     0 1px 0 color-mix(in oklab, oklch(1 0 0) 8%, transparent) inset;
 }
 
@@ -2041,10 +2051,10 @@
 
 .cf-map {
   position: relative;
-  background: #070b12;
+  background: #050806;
   /* Dark-on-light regardless of the theme toggle: the map behind it is black. */
-  --foreground: oklch(0.969 0.007 260.7);
-  --muted-foreground: oklch(0.7 0.022 262);
+  --foreground: oklch(0.975 0.004 158);
+  --muted-foreground: oklch(0.7 0.018 158);
   --border: oklch(1 0 0 / 12%);
   color: var(--foreground);
 }
@@ -2059,7 +2069,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #070b12;
+  background: #050806;
 }
 
 /* Stands in until the network is parsed and drawn. */
@@ -2067,8 +2077,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 46%, color-mix(in oklab, #1b3a57 55%, transparent), transparent 58%),
-    #070b12;
+    radial-gradient(circle at 50% 46%, color-mix(in oklab, #1d5c45 50%, transparent), transparent 58%),
+    #050806;
 }
 
 .cf-map__content {
@@ -2085,7 +2095,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem clamp(1.25rem, 4vw, 3.5rem);
-  background: linear-gradient(to bottom, #070b12 20%, transparent);
+  background: linear-gradient(to bottom, #050806 20%, transparent);
 }
 
 .cf-map__panel,
@@ -2105,7 +2115,7 @@
   max-width: 27rem;
   border: 1px solid oklch(1 0 0 / 11%);
   border-radius: var(--radius-xl);
-  background: oklch(0.16 0.02 258 / 82%);
+  background: oklch(0.155 0.012 158 / 84%);
   padding: clamp(1.25rem, 2.4vw, 1.75rem);
   backdrop-filter: blur(18px) saturate(130%);
   box-shadow: 0 28px 70px oklch(0 0 0 / 60%);
@@ -2311,7 +2321,7 @@
   gap: 0.4rem;
   border: 1px solid oklch(1 0 0 / 11%);
   border-radius: var(--radius-md);
-  background: oklch(0.16 0.02 258 / 86%);
+  background: oklch(0.155 0.012 158 / 88%);
   padding: 0.7rem 0.85rem;
   backdrop-filter: blur(14px);
 }
@@ -2337,7 +2347,7 @@
   width: 11rem;
   border-radius: 9999px;
   /* The same green -> amber -> red ramp the scene uses. */
-  background: linear-gradient(90deg, #00e5a0 0%, #ffb020 55%, #ff4d4d 100%);
+  background: linear-gradient(90deg, #3cb371 0%, #ffb020 55%, #ff4d4d 100%);
 }
 
 .cf-legend__ends {

@@ -5,7 +5,6 @@ import {
   BarChart3,
   Bike,
   CalendarDays,
-  FileBarChart,
   Menu,
   Moon,
   Navigation,
@@ -47,7 +46,6 @@ const features = [
   { icon: BarChart3, title: "Dashboard", copy: "Today's traffic at a glance" },
   { icon: CalendarDays, title: "Forecast", copy: "The next 7 days, per location" },
   { icon: Navigation, title: "Plan Journey", copy: "Find the best time to leave" },
-  { icon: FileBarChart, title: "Reports", copy: "Export traffic trends as CSV" },
 ] as const;
 
 const POPULAR = ["koramangala", "indiranagar", "whitefield", "mg-road"]
