@@ -30,7 +30,7 @@ import {
 } from "./city-data";
 
 /** How many vehicles to put on the network. */
-const TARGET_VEHICLES = 4000;
+const TARGET_VEHICLES = 2600;
 
 /** Roads inside this radius of a corridor centre take its measurements. */
 const CORRIDOR_REACH = 14;
@@ -79,8 +79,6 @@ export function TrafficFlow({
   areas: AreaStats[];
   reducedMotion: boolean;
 }) {
-  const points = useRef<THREE.Points>(null);
-
   /** Roads, measured where we have measurements and quiet where we do not. */
   const roads = useMemo<Polyline[]>(() => {
     const stats = new Map(areas.map((a) => [a.slug, a]));
@@ -217,20 +215,26 @@ export function TrafficFlow({
     };
   }, [roads]);
 
-  const geometry = useMemo(() => {
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(fleet.count * 3), 3));
-    geo.setAttribute("color", new THREE.BufferAttribute(fleet.colours, 3));
-    return geo;
+  const mesh = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  // Per-instance colour, uploaded once.
+  useLayoutEffect(() => {
+    const node = mesh.current;
+    if (!node) return;
+    const colour = new THREE.Color();
+    for (let i = 0; i < fleet.count; i += 1) {
+      colour.setRGB(fleet.colours[i * 3]!, fleet.colours[i * 3 + 1]!, fleet.colours[i * 3 + 2]!);
+      node.setColorAt(i, colour);
+    }
+    if (node.instanceColor) node.instanceColor.needsUpdate = true;
   }, [fleet]);
 
-  useLayoutEffect(() => () => geometry.dispose(), [geometry]);
-
-  /** Writes every vehicle's current position into the geometry. */
+  /** Advances every vehicle and writes its transform. */
   const place = useMemo(() => {
     return (step: number) => {
-      const attr = geometry.getAttribute("position") as THREE.BufferAttribute;
-      const array = attr.array as Float32Array;
+      const node = mesh.current;
+      if (!node) return;
 
       for (let i = 0; i < fleet.count; i += 1) {
         const line = roads[fleet.road[i]!];
@@ -246,52 +250,49 @@ export function TrafficFlow({
         }
 
         const d = fleet.dist[i]!;
-        // Walk forward from the cached segment rather than searching from the
-        // start: vehicles move a little each frame, so this is O(1) in practice.
-        let s = fleet.seg[i]!;
+        // Walk from the cached segment: vehicles move a little each frame, so
+        // this is O(1) in practice rather than a search from the start.
+        let sIdx = fleet.seg[i]!;
         const last = line.cum.length - 1;
-        while (s < last - 1 && line.cum[s + 1]! < d) s += 1;
-        while (s > 0 && line.cum[s]! > d) s -= 1;
-        fleet.seg[i] = s;
+        while (sIdx < last - 1 && line.cum[sIdx + 1]! < d) sIdx += 1;
+        while (sIdx > 0 && line.cum[sIdx]! > d) sIdx -= 1;
+        fleet.seg[i] = sIdx;
 
-        const d0 = line.cum[s]!;
-        const d1 = line.cum[s + 1] ?? line.length;
+        const d0 = line.cum[sIdx]!;
+        const d1 = line.cum[sIdx + 1] ?? line.length;
         const t = d1 > d0 ? (d - d0) / (d1 - d0) : 0;
-        const x0 = line.pts[s * 2]!;
-        const z0 = line.pts[s * 2 + 1]!;
-        const x1 = line.pts[(s + 1) * 2] ?? x0;
-        const z1 = line.pts[(s + 1) * 2 + 1] ?? z0;
+        const x0 = line.pts[sIdx * 2]!;
+        const z0 = line.pts[sIdx * 2 + 1]!;
+        const x1 = line.pts[(sIdx + 1) * 2] ?? x0;
+        const z1 = line.pts[(sIdx + 1) * 2 + 1] ?? z0;
 
-        array[i * 3] = x0 + (x1 - x0) * t;
-        array[i * 3 + 1] = 1.1;
-        array[i * 3 + 2] = z0 + (z1 - z0) * t;
+        const dx = x1 - x0;
+        const dz = z1 - z0;
+
+        dummy.position.set(x0 + dx * t, 0.9, z0 + dz * t);
+        // Point along the road, so it reads as a vehicle rather than a dot.
+        dummy.rotation.set(0, Math.atan2(dx, dz), 0);
+        dummy.updateMatrix();
+        node.setMatrixAt(i, dummy.matrix);
       }
-      attr.needsUpdate = true;
+      node.instanceMatrix.needsUpdate = true;
     };
-  }, [geometry, fleet, roads]);
+  }, [fleet, roads, dummy]);
 
   useLayoutEffect(() => place(0), [place]);
 
   useFrame((_, delta) => {
     if (reducedMotion) return;
-    // Clamp, so a backgrounded tab does not teleport the whole fleet.
     place(Math.min(delta, 1 / 20));
   });
 
   if (!fleet.count) return null;
 
   return (
-    <points ref={points} geometry={geometry} frustumCulled={false}>
-      <pointsMaterial
-        size={1.5}
-        sizeAttenuation
-        vertexColors
-        transparent
-        opacity={0.95}
-        toneMapped={false}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
+    <instancedMesh ref={mesh} args={[undefined, undefined, fleet.count]} frustumCulled={false}>
+      {/* Longer than wide, so the shape itself reads as a vehicle. */}
+      <boxGeometry args={[0.55, 0.3, 1.5]} />
+      <meshBasicMaterial toneMapped={false} />
+    </instancedMesh>
   );
 }
