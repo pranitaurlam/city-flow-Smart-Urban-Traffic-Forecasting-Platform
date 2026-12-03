@@ -43,6 +43,26 @@ function stripDevtoolsSourceFromThreeScene(): Plugin {
 
 export default defineConfig({
   plugins: [stripDevtoolsSourceFromThreeScene()],
+  vite: {
+    server: {
+      /*
+       * Mirror the production /api rewrite from vercel.json.
+       *
+       * In production Vercel rewrites /api/* to the backend deployment, so the
+       * frontend can fetch same-origin. The dev server has no such rule, so
+       * every live data call 404'd locally and the map rendered without its
+       * figures — a difference between dev and production that is easy to
+       * mistake for a broken API.
+       */
+      proxy: {
+        "/api": {
+          target: "https://cityflow-api.vercel.app",
+          changeOrigin: true,
+          secure: true,
+        },
+      },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

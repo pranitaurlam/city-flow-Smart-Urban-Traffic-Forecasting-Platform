@@ -216,11 +216,11 @@ function Road({ curve, junctionT }: { curve: THREE.Curve<THREE.Vector3>; junctio
   // Two dashed dividers, one each side of the middle lane.
   const dividerLeft = useMemo(
     () => buildCentreDashes(curve, samples, 0.14, ROAD.markingY, -ROAD.laneWidth / 2),
-    [curve, samples, edge],
+    [curve, samples],
   );
   const dividerRight = useMemo(
     () => buildCentreDashes(curve, samples, 0.14, ROAD.markingY, ROAD.laneWidth / 2),
-    [curve, samples, edge],
+    [curve, samples],
   );
   const edgeLeft = useMemo(
     () =>
