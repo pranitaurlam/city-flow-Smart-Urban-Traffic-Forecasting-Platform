@@ -101,10 +101,10 @@
   --input: oklch(0.912 0.012 158);
   --ring: oklch(0.569 0.119 154.9);
   --chart-1: oklch(0.569 0.119 154.9);
-  --chart-2: oklch(0.72 0.16 72);
-  --chart-3: oklch(0.575 0.21 25);
-  --chart-4: oklch(0.6 0.09 200);
-  --chart-5: oklch(0.55 0.04 265);
+  --chart-2: oklch(0.7 0.1 156);
+  --chart-3: oklch(0.44 0.1 158);
+  --chart-4: oklch(0.82 0.07 157);
+  --chart-5: oklch(0.6 0.03 158);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -119,10 +119,10 @@
   --brand-sea: oklch(0.569 0.119 154.9);
   --brand-sea-deep: oklch(0.474 0.1 157);
 
-  /* Signals, darkened for contrast against a light ground. */
-  --signal-free: oklch(0.569 0.119 154.9);
-  --signal-slow: oklch(0.72 0.16 72);
-  --signal-jam: oklch(0.575 0.21 25);
+  /* Congestion scale, all one hue: severity is lightness, not colour. */
+  --signal-free: oklch(0.72 0.1 156);
+  --signal-slow: oklch(0.569 0.119 154.9);
+  --signal-jam: oklch(0.4 0.095 158);
   --brand-cyan: var(--signal-free);
   --brand-flow: var(--signal-slow);
   --brand-blue: var(--signal-free);
@@ -150,11 +150,11 @@
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 12%);
   --ring: oklch(0.684 0.144 155);
-  --chart-1: oklch(0.72 0.148 157);
-  --chart-2: oklch(0.813 0.165 75);
-  --chart-3: oklch(0.673 0.215 25);
-  --chart-4: oklch(0.72 0.1 200);
-  --chart-5: oklch(0.6 0.05 265);
+  --chart-1: oklch(0.84 0.13 158);
+  --chart-2: oklch(0.684 0.144 155);
+  --chart-3: oklch(0.5 0.11 158);
+  --chart-4: oklch(0.93 0.06 157);
+  --chart-5: oklch(0.62 0.03 158);
   --sidebar: oklch(0.125 0.01 158);
   --sidebar-foreground: oklch(0.984 0.003 247.858);
   --sidebar-primary: oklch(0.684 0.144 155);
@@ -169,10 +169,10 @@
   --brand-sea: oklch(0.684 0.144 155);
   --brand-sea-deep: oklch(0.569 0.119 154.9);
 
-  /* Signals: amber and red stay, they carry congestion meaning. */
-  --signal-free: oklch(0.72 0.148 157);
-  --signal-slow: oklch(0.813 0.165 75);
-  --signal-jam: oklch(0.673 0.215 25);
+  /* Congestion scale, all one hue: severity is lightness, not colour. */
+  --signal-free: oklch(0.84 0.13 158);
+  --signal-slow: oklch(0.684 0.144 155);
+  --signal-jam: oklch(0.47 0.105 158);
   --brand-cyan: var(--signal-free);
   --brand-flow: var(--signal-slow);
   --brand-blue: var(--signal-free);
@@ -1012,13 +1012,13 @@
 }
 
 .cf-lamp[data-color="red"] {
-  --lamp: oklch(0.65 0.24 25);
+  --lamp: oklch(0.42 0.095 158);
 }
 .cf-lamp[data-color="amber"] {
-  --lamp: oklch(0.82 0.17 80);
+  --lamp: oklch(0.62 0.13 156);
 }
 .cf-lamp[data-color="green"] {
-  --lamp: oklch(0.75 0.2 150);
+  --lamp: oklch(0.84 0.13 157);
 }
 
 /* Still frame: main road red, cross road green. */
@@ -1952,8 +1952,8 @@
   --surface-strong: oklch(1 0 0 / 94%);
   /* Signals darkened for contrast against white glass. */
   --signal-free: oklch(0.6 0.15 162.6);
-  --signal-slow: oklch(0.66 0.15 70);
-  --signal-jam: oklch(0.56 0.21 25);
+  --signal-slow: oklch(0.569 0.119 154.9);
+  --signal-jam: oklch(0.4 0.095 158);
   color: var(--foreground);
 }
 
@@ -2012,8 +2012,8 @@
   height: 0.6rem;
   width: 0.6rem;
   border-radius: 9999px;
-  background: #ff4d4d;
-  box-shadow: 0 0 10px #ff4d4d;
+  background: #3cb371;
+  box-shadow: 0 0 10px #3cb371;
   animation: cf-signal-pulse 1s ease-in-out infinite;
 }
 
@@ -2347,7 +2347,7 @@
   width: 11rem;
   border-radius: 9999px;
   /* The same green -> amber -> red ramp the scene uses. */
-  background: linear-gradient(90deg, #3cb371 0%, #ffb020 55%, #ff4d4d 100%);
+  background: linear-gradient(90deg, #8fd9b6 0%, #3cb371 55%, #14503a 100%);
 }
 
 .cf-legend__ends {

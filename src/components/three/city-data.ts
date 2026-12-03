@@ -182,16 +182,18 @@ export async function fetchRoads(signal?: AbortSignal): Promise<RoadNetwork> {
 /**
  * Congestion 0-100 to a colour, as a hex string.
  *
- * The same green/amber/red the signals use, so a reader who has seen one
- * screen can read the other without a second legend.
+ * One hue throughout: severity is carried by lightness, pale sea green for
+ * free-flowing down to deep sea green for jammed. An amber-and-red ramp reads
+ * faster, but the brief is a single colour combination, and a monochrome ramp
+ * still orders correctly — it is how choropleth maps have always worked.
  */
 export function congestionColour(pct: number): string {
   const t = Math.max(0, Math.min(100, pct)) / 100;
   // free (green) -> slow (amber) -> jammed (red)
   const stops: [number, [number, number, number]][] = [
-    [0.0, [0x3c, 0xb3, 0x71]],
-    [0.55, [0xff, 0xb0, 0x20]],
-    [1.0, [0xff, 0x4d, 0x4d]],
+    [0.0, [0x8f, 0xd9, 0xb6]],
+    [0.55, [0x3c, 0xb3, 0x71]],
+    [1.0, [0x14, 0x50, 0x3a]],
   ];
   let lo = stops[0]!;
   let hi = stops[stops.length - 1]!;
