@@ -84,7 +84,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       // Installable on phones ("Add to Home Screen"): opens full-screen with its own icon.
-      { name: "theme-color", content: "#22b8f0" },
+      // Tints the iPhone status bar when installed to the home screen, and
+      // the browser chrome on Android. Matches the manifest.
+      { name: "theme-color", content: "#2e8b57" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "CityFlow" },
