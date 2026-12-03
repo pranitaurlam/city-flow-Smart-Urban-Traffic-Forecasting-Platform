@@ -72,7 +72,7 @@ const reasons = [
   {
     icon: MapPinned,
     title: "City planners",
-    copy: "Compare areas side by side, spot recurring congestion patterns, and export trend reports as CSV.",
+    copy: "Compare areas side by side and spot recurring congestion patterns across the city.",
   },
   {
     icon: Gauge,
