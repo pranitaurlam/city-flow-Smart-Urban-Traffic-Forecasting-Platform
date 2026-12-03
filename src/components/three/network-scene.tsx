@@ -24,6 +24,7 @@ import {
   type AreaStats,
   type RoadNetwork,
 } from "./city-data";
+import { CorridorLandmarks } from "./corridor-landmarks";
 import { TrafficFlow } from "./traffic-flow";
 
 const GROUND = "#070b12";
@@ -154,100 +155,6 @@ function CorridorRoads({
 }
 
 /* ------------------------------------------------------------------ *
- * Corridor markers
- * ------------------------------------------------------------------ */
-
-/**
- * A column at each corridor, its height the measured congestion.
- *
- * Height encodes the number twice over — as a position on the ground and as a
- * magnitude you can compare across the city at a glance, which a colour alone
- * does not give you.
- */
-function CorridorColumns({
-  stats,
-  active,
-  reducedMotion,
-}: {
-  stats: Map<string, AreaStats>;
-  active: number;
-  reducedMotion: boolean;
-}) {
-  const group = useRef<THREE.Group>(null);
-
-  const columns = useMemo(
-    () =>
-      CORRIDORS.map((corridor) => {
-        const [x, z] = project(corridor.lat, corridor.lon);
-        const stat = stats.get(corridor.slug);
-        const pct = stat?.avg_congestion_pct ?? 0;
-        return {
-          slug: corridor.slug,
-          x,
-          z,
-          pct,
-          height: Math.max(1.5, (pct / 100) * 26),
-          colour: congestionColour(pct),
-          known: Boolean(stat),
-        };
-      }),
-    [stats],
-  );
-
-  // A slow pulse on the corridor the reader is on.
-  useFrame((frame) => {
-    const node = group.current;
-    if (!node || reducedMotion) return;
-    const t = frame.clock.elapsedTime;
-    node.children.forEach((child, i) => {
-      const halo = child.children[2];
-      if (!halo) return;
-      // Panel 0 is the opening screen, so corridor i is panel i + 1.
-      const on = i === active - 1;
-      const scale = on ? 1 + Math.sin(t * 2.2) * 0.12 : 1;
-      halo.scale.setScalar(scale);
-      const material = (halo as THREE.Mesh).material as THREE.MeshBasicMaterial;
-      material.opacity = on ? 0.55 : 0.16;
-    });
-  });
-
-  return (
-    <group ref={group}>
-      {columns.map((column) => (
-        <group key={column.slug} position={[column.x, 0, column.z]}>
-          {/* The column itself */}
-          <mesh position={[0, column.height / 2, 0]}>
-            <cylinderGeometry args={[0.85, 0.85, column.height, 14]} />
-            <meshBasicMaterial
-              color={column.colour}
-              transparent
-              opacity={column.known ? 0.6 : 0.18}
-              toneMapped={false}
-            />
-          </mesh>
-          {/* Bright cap, so the top of the bar is readable against the city */}
-          <mesh position={[0, column.height, 0]}>
-            <sphereGeometry args={[1.15, 16, 12]} />
-            <meshBasicMaterial color={column.colour} toneMapped={false} />
-          </mesh>
-          {/* Ground halo, pulsing for the active corridor */}
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.3, 0]}>
-            <ringGeometry args={[3.2, 4.4, 48]} />
-            <meshBasicMaterial
-              color={column.colour}
-              transparent
-              opacity={0.16}
-              side={THREE.DoubleSide}
-              toneMapped={false}
-            />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
-}
-
-/* ------------------------------------------------------------------ *
  * Camera
  * ------------------------------------------------------------------ */
 
@@ -352,7 +259,8 @@ export default function NetworkScene({
 
       <RoadNetworkLines network={network} />
       <CorridorRoads network={network} stats={stats} />
-      <CorridorColumns stats={stats} active={active} reducedMotion={reducedMotion} />
+      {/* What each area is actually known for, where it actually is. */}
+      <CorridorLandmarks stats={stats} active={active} reducedMotion={reducedMotion} />
       {/* The traffic itself, moving at the speeds the dataset measured. */}
       <TrafficFlow network={network} areas={areas} reducedMotion={reducedMotion} />
 
