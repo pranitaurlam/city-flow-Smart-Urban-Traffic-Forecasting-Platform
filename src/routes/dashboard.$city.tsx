@@ -126,7 +126,6 @@ function getQuickActions(citySlug: string) {
       search: { loc: citySlug },
     },
     { label: "Plan a Journey", icon: RouteIcon, to: "/route-forecast" as const, search: undefined },
-    { label: "Generate Report", icon: BarChart3, to: "/reports" as const, search: undefined },
   ];
 }
 
