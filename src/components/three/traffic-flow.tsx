@@ -116,7 +116,7 @@ export function TrafficFlow({
     };
 
     const out: Polyline[] = [];
-    const quiet = new THREE.Color("#2e6f8a");
+    const quiet = new THREE.Color("#2f6b52");
 
     for (const way of network.ways) {
       const count = way.c.length / 2;

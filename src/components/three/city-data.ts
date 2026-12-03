@@ -189,7 +189,7 @@ export function congestionColour(pct: number): string {
   const t = Math.max(0, Math.min(100, pct)) / 100;
   // free (green) -> slow (amber) -> jammed (red)
   const stops: [number, [number, number, number]][] = [
-    [0.0, [0x00, 0xe5, 0xa0]],
+    [0.0, [0x3c, 0xb3, 0x71]],
     [0.55, [0xff, 0xb0, 0x20]],
     [1.0, [0xff, 0x4d, 0x4d]],
   ];
