@@ -2356,3 +2356,119 @@
   text-transform: none;
   opacity: 0.75;
 }
+
+/* ===========================================================================
+   Data map on phones
+   The desktop layout parks a card beside the map and alternates sides. On a
+   phone there is no "beside": the card becomes a sheet at the bottom, leaving
+   the top two thirds of the screen showing the map it describes.
+   ======================================================================== */
+
+@media (max-width: 767px) {
+  .cf-map__nav {
+    padding: 0.75rem 1rem;
+    /* Clear of the notch on iPhone; the root sets viewport-fit=cover. */
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .cf-map__panel,
+  .cf-map__footer {
+    /* Bottom-anchored, so the map stays visible above the card. */
+    align-items: flex-end;
+    padding: 0 0.75rem 1.25rem;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  /* Alternating sides is meaningless at full width. */
+  .cf-map__panel:nth-of-type(even) {
+    justify-content: flex-start;
+  }
+
+  .cf-card,
+  .cf-card--wide {
+    max-width: 100%;
+    width: 100%;
+    padding: 1rem 1.1rem 1.15rem;
+    /* A phone card can be taller than the screen once a forecast table is in
+       it, so let it scroll inside itself rather than push the page. */
+    max-height: 62svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .cf-title {
+    font-size: clamp(1.75rem, 8.5vw, 2.4rem);
+  }
+
+  .cf-heading {
+    font-size: clamp(1.4rem, 6.5vw, 1.9rem);
+  }
+
+  .cf-body {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .cf-stats {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    gap: 0.5rem;
+  }
+
+  .cf-stat__value {
+    font-size: 1.15rem;
+  }
+
+  .cf-stat__label {
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Four numeric columns do not fit 360px; let the table scroll sideways
+     rather than squeeze the digits into two lines each. */
+  .cf-forecast {
+    overflow-x: auto;
+  }
+
+  .cf-forecast__table {
+    min-width: 17rem;
+  }
+
+  .cf-forecast__head {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .cf-scrollhint {
+    margin-top: 1rem;
+  }
+}
+
+/* Very narrow phones: two stats per row beats three cramped ones. */
+@media (max-width: 400px) {
+  .cf-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Landscape phone: the card would cover the whole screen if bottom-anchored,
+   so put it back at the side and cap its height. */
+@media (max-width: 926px) and (orientation: landscape) and (max-height: 500px) {
+  .cf-map__panel,
+  .cf-map__footer {
+    align-items: center;
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .cf-card,
+  .cf-card--wide {
+    max-width: 22rem;
+    max-height: 80svh;
+  }
+
+  .cf-title {
+    font-size: 1.5rem;
+  }
+}
