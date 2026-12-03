@@ -126,7 +126,6 @@ function getQuickActions(citySlug: string) {
       search: { loc: citySlug },
     },
     { label: "Plan a Journey", icon: RouteIcon, to: "/route-forecast" as const, search: undefined },
-    { label: "Generate Report", icon: BarChart3, to: "/reports" as const, search: undefined },
   ];
 }
 
@@ -158,7 +157,7 @@ function CityDashboard() {
   const traffic = trafficQuery.data;
 
   const forecast = useMemo(() => tomorrowPeakForecast(target), [target]);
-  const hourly = useMemo(() => buildHourly(target.basePeakVolume), [target.basePeakVolume]);
+  const hourly = useMemo(() => buildHourly(target.basePeakVolume, target), [target]);
   const history = bangaloreTrafficHistory[target.slug];
 
   const currentVolume = traffic?.volume ?? Math.round(target.basePeakVolume * 0.6);
@@ -189,7 +188,7 @@ function CityDashboard() {
         <main className="cf-stagger mx-auto w-full max-w-[1400px] flex-1 space-y-6 px-5 py-6 sm:px-8">
           {/* 1. Welcome card */}
           <section className="glass-panel relative overflow-hidden rounded-2xl p-6 sm:p-8">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,color-mix(in_oklab,var(--brand-violet)_14%,transparent),transparent_55%)]" />
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,color-mix(in_oklab,var(--brand-flow)_14%,transparent),transparent_55%)]" />
             <div className="relative z-10 grid items-center gap-6 lg:grid-cols-[1.3fr_0.7fr]">
               <div>
                 <h2 className="text-2xl font-extrabold tracking-normal sm:text-3xl">

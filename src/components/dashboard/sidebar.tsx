@@ -1,6 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  FileBarChart,
   LayoutDashboard,
   Milestone,
   Ticket,
@@ -33,13 +32,6 @@ const navItems = [
     params: {},
     // "Arrive by" mode lives on its own route but is part of the same page.
     match: ["/route-forecast", "/arrival-planner"],
-  },
-  {
-    label: "Reports",
-    icon: FileBarChart,
-    to: "/reports" as const,
-    params: {},
-    match: ["/reports"],
   },
 ];
 

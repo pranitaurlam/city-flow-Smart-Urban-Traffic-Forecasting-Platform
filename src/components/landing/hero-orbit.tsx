@@ -102,7 +102,7 @@ export function HeroCards() {
           className={`cf-card glass-panel absolute z-20 hidden w-56 rounded-2xl p-4 lg:block ${position}`}
           style={{ "--d": `${delay}ms` } as React.CSSProperties}
         >
-          <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-brand-violet">
+          <p className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-brand-flow">
             <span className="relative flex size-2">
               <span className="cf-ping absolute inset-0 rounded-full bg-brand-cyan" />
               <span className="relative size-2 rounded-full bg-brand-cyan" />
@@ -151,7 +151,7 @@ export function HeroBackdrop() {
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div
         className="cf-aurora cf-aurora-a left-[45%] top-[-10%] size-[520px]"
-        style={{ background: "color-mix(in oklab, var(--brand-violet) 55%, transparent)" }}
+        style={{ background: "color-mix(in oklab, var(--brand-flow) 55%, transparent)" }}
       />
       <div
         className="cf-aurora cf-aurora-b right-[-8%] top-[30%] size-[460px]"

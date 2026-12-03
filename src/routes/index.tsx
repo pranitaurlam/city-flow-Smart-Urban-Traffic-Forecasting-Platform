@@ -3,8 +3,8 @@ import { useMemo, useState } from "react";
 import {
   ArrowRight,
   BarChart3,
+  Bike,
   CalendarDays,
-  FileBarChart,
   Menu,
   Moon,
   Navigation,
@@ -46,7 +46,6 @@ const features = [
   { icon: BarChart3, title: "Dashboard", copy: "Today's traffic at a glance" },
   { icon: CalendarDays, title: "Forecast", copy: "The next 7 days, per location" },
   { icon: Navigation, title: "Plan Journey", copy: "Find the best time to leave" },
-  { icon: FileBarChart, title: "Reports", copy: "Export traffic trends as CSV" },
 ] as const;
 
 const POPULAR = ["koramangala", "indiranagar", "whitefield", "mg-road"]
@@ -105,6 +104,11 @@ function CityFlow() {
               >
                 {dark ? <Sun /> : <Moon />}
               </Button>
+              <Button variant="outline" asChild>
+                <Link to="/showcase">
+                  <Bike /> Take the ride
+                </Link>
+              </Button>
               <Button variant="cityflow" className="cf-glow" asChild>
                 <Link to="/dashboard/$city" params={{ city: "bengaluru" }}>
                   Get Started
@@ -127,6 +131,11 @@ function CityFlow() {
               <Button variant="cityflow" asChild>
                 <Link to="/dashboard/$city" params={{ city: "bengaluru" }}>
                   Get Started
+                </Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link to="/showcase">
+                  <Bike /> Take the ride
                 </Link>
               </Button>
               <Button variant="outline" onClick={() => toggleDark()}>
@@ -204,6 +213,27 @@ function CityFlow() {
                   {notice}
                 </p>
               )}
+
+              {/* Entry point to the 3D ride. */}
+              <Link
+                to="/showcase"
+                className="cf-rise cf-ride-cta group mt-4 inline-flex items-center gap-3 rounded-full border border-border bg-surface py-1.5 pl-1.5 pr-4 text-left transition hover:border-brand-cyan"
+                style={{ "--d": "860ms" } as React.CSSProperties}
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-brand text-primary-foreground">
+                  <Bike size={17} />
+                </span>
+                <span className="min-w-0">
+                  <strong className="block text-xs font-bold">Ride through Bengaluru in 3D</strong>
+                  <span className="block text-[11px] leading-4 text-muted-foreground">
+                    Twelve landmarks, from Bangalore Palace to Cubbon Park
+                  </span>
+                </span>
+                <ArrowRight
+                  size={16}
+                  className="shrink-0 text-brand-cyan transition group-hover:translate-x-0.5"
+                />
+              </Link>
             </div>
 
             <div className="relative min-h-[300px] lg:h-full lg:min-h-0">

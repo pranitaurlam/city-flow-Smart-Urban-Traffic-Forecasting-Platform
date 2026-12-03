@@ -72,7 +72,7 @@ const reasons = [
   {
     icon: MapPinned,
     title: "City planners",
-    copy: "Compare areas side by side, spot recurring congestion patterns, and export trend reports as CSV.",
+    copy: "Compare areas side by side and spot recurring congestion patterns across the city.",
   },
   {
     icon: Gauge,
@@ -180,7 +180,7 @@ export function AboutProject() {
                 key={title}
                 className="cf-reveal glass-panel rounded-lg p-4 transition hover:border-brand-cyan"
               >
-                <span className="grid size-9 place-items-center rounded-lg bg-secondary text-brand-violet">
+                <span className="grid size-9 place-items-center rounded-lg bg-secondary text-brand-flow">
                   <Icon className="size-5" />
                 </span>
                 <strong className="mt-3 block text-sm">{title}</strong>

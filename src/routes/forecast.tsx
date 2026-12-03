@@ -44,7 +44,7 @@ function ForecastPage() {
   const selectLocation = (slug: string) => navigate({ search: { loc: slug } });
 
   const forecast = tomorrowPeakForecast(location);
-  const hourly = buildHourly(location.basePeakVolume);
+  const hourly = buildHourly(location.basePeakVolume, location);
   const nowLabel = hourly[nowHourIndex()]?.hour ?? "Now";
   const volumes = hourly.map((h) => ({ hour: h.hour, volume: h.historical ?? h.forecast ?? 0 }));
   const peak = volumes.reduce((a, b) => (b.volume > a.volume ? b : a));
@@ -86,7 +86,7 @@ function ForecastPage() {
           <LocationSearch selectedSlug={selectedSlug} onSelect={selectLocation} />
 
           <section className="glass-panel rounded-2xl p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-brand-violet">
+            <p className="text-xs font-bold uppercase tracking-wide text-brand-flow">
               Forecast · Not Live
             </p>
             <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
@@ -124,6 +124,14 @@ function ForecastPage() {
               {peak.volume.toLocaleString()} veh/hr), quietest around{" "}
               <strong className="text-foreground">{quietest.hour}</strong> (
               {quietest.volume.toLocaleString()} veh/hr).
+            </p>
+            {/* The dataset records one row per day, not per hour, so the shape
+                of this curve is modelled from the area's own volume and
+                congestion tier. Saying so beats implying hourly measurement
+                the project does not have. */}
+            <p className="mt-1 text-xs text-muted-foreground">
+              Hour-by-hour shape is modelled for this area from its daily volume and congestion tier
+              — the dataset is daily, not hourly.
             </p>
 
             <div className="mt-4 h-64">

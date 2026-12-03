@@ -6,7 +6,7 @@
 
 const CAR_COLORS = {
   cyan: "var(--brand-cyan)",
-  violet: "var(--brand-violet)",
+  violet: "var(--brand-flow)",
   blue: "var(--brand-blue)",
   amber: "oklch(0.8 0.15 80)",
   coral: "oklch(0.7 0.18 30)",

@@ -13,8 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArrivalPlannerRouteImport } from './routes/arrival-planner'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ForecastRouteImport } from './routes/forecast'
-import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as RouteForecastRouteImport } from './routes/route-forecast'
+import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as DashboardCityRouteImport } from './routes/dashboard.$city'
 
 const IndexRoute = IndexRouteImport.update({
@@ -37,14 +37,14 @@ const ForecastRoute = ForecastRouteImport.update({
   path: '/forecast',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReportsRoute = ReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RouteForecastRoute = RouteForecastRouteImport.update({
   id: '/route-forecast',
   path: '/route-forecast',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShowcaseRoute = ShowcaseRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardCityRoute = DashboardCityRouteImport.update({
@@ -58,8 +58,8 @@ export interface FileRoutesByFullPath {
   '/arrival-planner': typeof ArrivalPlannerRoute
   '/events': typeof EventsRoute
   '/forecast': typeof ForecastRoute
-  '/reports': typeof ReportsRoute
   '/route-forecast': typeof RouteForecastRoute
+  '/showcase': typeof ShowcaseRoute
   '/dashboard/$city': typeof DashboardCityRoute
 }
 export interface FileRoutesByTo {
@@ -67,8 +67,8 @@ export interface FileRoutesByTo {
   '/arrival-planner': typeof ArrivalPlannerRoute
   '/events': typeof EventsRoute
   '/forecast': typeof ForecastRoute
-  '/reports': typeof ReportsRoute
   '/route-forecast': typeof RouteForecastRoute
+  '/showcase': typeof ShowcaseRoute
   '/dashboard/$city': typeof DashboardCityRoute
 }
 export interface FileRoutesById {
@@ -77,8 +77,8 @@ export interface FileRoutesById {
   '/arrival-planner': typeof ArrivalPlannerRoute
   '/events': typeof EventsRoute
   '/forecast': typeof ForecastRoute
-  '/reports': typeof ReportsRoute
   '/route-forecast': typeof RouteForecastRoute
+  '/showcase': typeof ShowcaseRoute
   '/dashboard/$city': typeof DashboardCityRoute
 }
 export interface FileRouteTypes {
@@ -88,8 +88,8 @@ export interface FileRouteTypes {
     | '/arrival-planner'
     | '/events'
     | '/forecast'
-    | '/reports'
     | '/route-forecast'
+    | '/showcase'
     | '/dashboard/$city'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -97,8 +97,8 @@ export interface FileRouteTypes {
     | '/arrival-planner'
     | '/events'
     | '/forecast'
-    | '/reports'
     | '/route-forecast'
+    | '/showcase'
     | '/dashboard/$city'
   id:
     | '__root__'
@@ -106,8 +106,8 @@ export interface FileRouteTypes {
     | '/arrival-planner'
     | '/events'
     | '/forecast'
-    | '/reports'
     | '/route-forecast'
+    | '/showcase'
     | '/dashboard/$city'
   fileRoutesById: FileRoutesById
 }
@@ -116,8 +116,8 @@ export interface RootRouteChildren {
   ArrivalPlannerRoute: typeof ArrivalPlannerRoute
   EventsRoute: typeof EventsRoute
   ForecastRoute: typeof ForecastRoute
-  ReportsRoute: typeof ReportsRoute
   RouteForecastRoute: typeof RouteForecastRoute
+  ShowcaseRoute: typeof ShowcaseRoute
   DashboardCityRoute: typeof DashboardCityRoute
 }
 
@@ -151,18 +151,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForecastRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reports': {
-      id: '/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/route-forecast': {
       id: '/route-forecast'
       path: '/route-forecast'
       fullPath: '/route-forecast'
       preLoaderRoute: typeof RouteForecastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/showcase': {
+      id: '/showcase'
+      path: '/showcase'
+      fullPath: '/showcase'
+      preLoaderRoute: typeof ShowcaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/$city': {
@@ -180,8 +180,8 @@ const rootRouteChildren: RootRouteChildren = {
   ArrivalPlannerRoute: ArrivalPlannerRoute,
   EventsRoute: EventsRoute,
   ForecastRoute: ForecastRoute,
-  ReportsRoute: ReportsRoute,
   RouteForecastRoute: RouteForecastRoute,
+  ShowcaseRoute: ShowcaseRoute,
   DashboardCityRoute: DashboardCityRoute,
 }
 export const routeTree = rootRouteImport

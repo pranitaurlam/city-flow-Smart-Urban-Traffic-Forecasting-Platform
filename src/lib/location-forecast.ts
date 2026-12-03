@@ -61,7 +61,7 @@ export function periodStats(location: TrafficBaseline, period: TrafficPeriod) {
   const isReal = !!bangaloreTrafficHistory[location.slug];
 
   if (period === "today") {
-    const hourly = buildHourly(location.basePeakVolume);
+    const hourly = buildHourly(location.basePeakVolume, location);
     const values = hourly
       .map((h) => h.historical ?? h.forecast)
       .filter((v): v is number => v !== null);
