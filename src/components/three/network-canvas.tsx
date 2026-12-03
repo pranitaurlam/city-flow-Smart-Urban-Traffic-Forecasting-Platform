@@ -10,6 +10,16 @@ import * as THREE from "three";
 import type { AreaStats, RoadNetwork } from "./city-data";
 import NetworkScene from "./network-scene";
 
+/**
+ * Pixel ratio cap. Phones run a post-processing chain over a retina buffer
+ * otherwise, which is the most expensive thing in the scene for the least
+ * visible gain.
+ */
+function maxPixelRatio(): number {
+  if (typeof window === "undefined") return 1.75;
+  return window.matchMedia("(max-width: 767px)").matches ? 1.25 : 1.75;
+}
+
 export default function NetworkCanvas({
   progress,
   network,
@@ -25,7 +35,7 @@ export default function NetworkCanvas({
 }) {
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, maxPixelRatio()]}
       // The network spans ~260 units and the opening shot sits well back.
       camera={{ position: [0, 210, 190], fov: 42, near: 1, far: 1400 }}
       gl={{

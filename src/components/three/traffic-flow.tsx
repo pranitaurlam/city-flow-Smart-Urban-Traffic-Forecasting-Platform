@@ -29,8 +29,24 @@ import {
   type RoadNetwork,
 } from "./city-data";
 
-/** How many vehicles to put on the network. */
-const TARGET_VEHICLES = 2600;
+/**
+ * How many vehicles to put on the network.
+ *
+ * Every vehicle costs a matrix composition per frame, so a phone gets a
+ * smaller fleet. At the zoom a phone shows a corridor at, the difference is
+ * barely visible, and the alternative is a scene that stutters.
+ */
+const FLEET_DESKTOP = 2600;
+const FLEET_MOBILE = 900;
+
+function targetFleet(): number {
+  if (typeof window === "undefined") return FLEET_DESKTOP;
+  // Coarse pointer and a narrow screen: a phone, not a small desktop window.
+  const phone =
+    window.matchMedia("(max-width: 767px)").matches ||
+    window.matchMedia("(pointer: coarse) and (max-width: 1024px)").matches;
+  return phone ? FLEET_MOBILE : FLEET_DESKTOP;
+}
 
 /** Roads inside this radius of a corridor centre take its measurements. */
 const CORRIDOR_REACH = 14;
@@ -168,6 +184,7 @@ export function TrafficFlow({
 
   /** One vehicle per slot: which road it is on, how far along, how fast. */
   const fleet = useMemo(() => {
+    const target = targetFleet();
     let seed = 7321;
     const rand = () => {
       seed = (seed * 48271) % 2147483647;
@@ -191,10 +208,10 @@ export function TrafficFlow({
      */
     const totalWeighted = roads.reduce((sum, line) => sum + line.length * line.weight, 0) || 1;
 
-    for (let r = 0; r < roads.length && road.length < TARGET_VEHICLES; r += 1) {
+    for (let r = 0; r < roads.length && road.length < target; r += 1) {
       const line = roads[r]!;
       const share = (line.length * line.weight) / totalWeighted;
-      const want = Math.min(Math.round(share * TARGET_VEHICLES), TARGET_VEHICLES - road.length);
+      const want = Math.min(Math.round(share * target), target - road.length);
       for (let i = 0; i < want; i += 1) {
         road.push(r);
         dist.push(rand() * line.length);
