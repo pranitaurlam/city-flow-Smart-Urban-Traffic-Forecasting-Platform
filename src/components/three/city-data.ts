@@ -182,18 +182,18 @@ export async function fetchRoads(signal?: AbortSignal): Promise<RoadNetwork> {
 /**
  * Congestion 0-100 to a colour, as a hex string.
  *
- * One hue throughout: severity is carried by lightness, pale sea green for
- * free-flowing down to deep sea green for jammed. An amber-and-red ramp reads
- * faster, but the brief is a single colour combination, and a monochrome ramp
- * still orders correctly — it is how choropleth maps have always worked.
+ * Green through yellow to red — how a road is read everywhere, and far
+ * faster to scan than a single-hue ramp. This is the one place colour is not
+ * brand: the chrome around it stays black, white and sea green, and the free
+ * end is that same sea green so the two meet rather than clash.
  */
 export function congestionColour(pct: number): string {
   const t = Math.max(0, Math.min(100, pct)) / 100;
   // free (green) -> slow (amber) -> jammed (red)
   const stops: [number, [number, number, number]][] = [
-    [0.0, [0x8f, 0xd9, 0xb6]],
-    [0.55, [0x3c, 0xb3, 0x71]],
-    [1.0, [0x14, 0x50, 0x3a]],
+    [0.0, [0x3c, 0xb3, 0x71]],
+    [0.55, [0xf5, 0xc3, 0x3b]],
+    [1.0, [0xe8, 0x51, 0x3f]],
   ];
   let lo = stops[0]!;
   let hi = stops[stops.length - 1]!;
@@ -208,4 +208,56 @@ export function congestionColour(pct: number): string {
   const k = (t - lo[0]) / span;
   const channel = (i: number) => Math.round(lo[1][i]! + (hi[1][i]! - lo[1][i]!) * k);
   return `#${[0, 1, 2].map((i) => channel(i).toString(16).padStart(2, "0")).join("")}`;
+}
+
+/**
+ * Congestion at an arbitrary point, from the measured corridors around it.
+ *
+ * Only eight places have figures, which left most of the map uncoloured and
+ * reading as empty. Inverse-distance weighting spreads those measurements
+ * across the network so every road carries a value, strongest at the corridor
+ * it was measured in and fading between them.
+ *
+ * This is interpolation, not measurement: a road halfway between two corridors
+ * shows the blend of their figures. The numbers printed in the panels remain
+ * the measured ones.
+ */
+export function congestionAt(
+  x: number,
+  z: number,
+  centres: { x: number; z: number; pct: number }[],
+): number | null {
+  if (!centres.length) return null;
+
+  let weighted = 0;
+  let weights = 0;
+  for (const c of centres) {
+    const d = Math.hypot(c.x - x, c.z - z);
+    // Sitting on a corridor: take its figure outright.
+    if (d < 1) return c.pct;
+    // Falls off with the square of distance, so nearby corridors dominate.
+    const w = 1 / (d * d);
+    weighted += c.pct * w;
+    weights += w;
+  }
+  return weights > 0 ? weighted / weights : null;
+}
+
+/**
+ * How strongly a point is "claimed" by a corridor, 0..1.
+ *
+ * Used to fade the colour out over open country, so the interpolation does
+ * not imply the same confidence 20km from the nearest measurement as it does
+ * on top of one.
+ */
+export function measurementConfidence(
+  x: number,
+  z: number,
+  centres: { x: number; z: number }[],
+  reach = 42,
+): number {
+  let nearest = Infinity;
+  for (const c of centres) nearest = Math.min(nearest, Math.hypot(c.x - x, c.z - z));
+  if (!Number.isFinite(nearest)) return 0;
+  return Math.max(0, Math.min(1, 1 - nearest / reach));
 }

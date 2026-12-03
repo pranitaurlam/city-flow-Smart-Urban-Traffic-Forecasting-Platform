@@ -23,7 +23,9 @@ import * as THREE from "three";
 
 import {
   CORRIDORS,
+  congestionAt,
   congestionColour,
+  measurementConfidence,
   project,
   type AreaStats,
   type RoadNetwork,
@@ -154,21 +156,27 @@ export function TrafficFlow({
         }
       }
 
-      if (owner) {
-        const { avg_speed_kph: kph, avg_congestion_pct: pct } = owner.stat;
+      // Interpolated congestion, so every road carries traffic rather than
+      // only the eight corridor centres. Nearby corridors dominate.
+      const idwCentres = centres.map((c) => ({ x: c.x, z: c.z, pct: c.stat.avg_congestion_pct }));
+      const pct = congestionAt(mx, mz, idwCentres);
+      const confidence = measurementConfidence(mx, mz, idwCentres);
+
+      if (owner || (pct !== null && confidence > 0.12)) {
+        // On a corridor, use its own speed; between them, scale off the mean.
+        const kph = owner ? owner.stat.avg_speed_kph : meanKph;
         out.push({
           pts,
           cum,
           length: total,
-          // Slower where the measurement says slower.
           speed: toSceneSpeed(kph),
-          colour: new THREE.Color(congestionColour(pct)),
-          // Denser where the measurement says busier.
-          weight: 1 + (pct / 100) * 4,
+          colour: new THREE.Color(congestionColour(pct ?? 0)).lerp(quiet, 1 - confidence),
+          // Busier where the measurement says busier, thinner further out.
+          weight: (0.45 + ((pct ?? 0) / 100) * 3.5) * (0.3 + confidence * 0.7),
         });
       } else {
-        // Off-corridor roads still carry a trickle, so the city is alive but
-        // visibly unmeasured.
+        // Beyond any measurement: a trickle, so the city is alive but visibly
+        // unmeasured.
         out.push({
           pts,
           cum,
