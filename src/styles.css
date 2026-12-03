@@ -2297,3 +2297,62 @@
     animation: none;
   }
 }
+
+/* Legend for the data map. The network is colour-coded, which means nothing
+   without a key, and the moving dots need naming as traffic rather than
+   decoration. */
+.cf-legend {
+  position: fixed;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: 1.5rem;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 1px solid oklch(1 0 0 / 11%);
+  border-radius: var(--radius-md);
+  background: oklch(0.16 0.02 258 / 86%);
+  padding: 0.7rem 0.85rem;
+  backdrop-filter: blur(14px);
+}
+
+@media (min-width: 1024px) {
+  .cf-legend {
+    display: flex;
+  }
+}
+
+.cf-legend__title,
+.cf-legend__note {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: oklch(0.7 0.022 262);
+}
+
+.cf-legend__scale {
+  height: 0.4rem;
+  width: 11rem;
+  border-radius: 9999px;
+  /* The same green -> amber -> red ramp the scene uses. */
+  background: linear-gradient(90deg, #00e5a0 0%, #ffb020 55%, #ff4d4d 100%);
+}
+
+.cf-legend__ends {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: oklch(0.7 0.022 262);
+}
+
+.cf-legend__note {
+  margin-top: 0.15rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  opacity: 0.75;
+}

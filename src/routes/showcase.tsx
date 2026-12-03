@@ -155,6 +155,17 @@ function Showcase() {
       </div>
 
       <div className="cf-map__content">
+        {/* Legend: the colours are meaningless without it. */}
+        <div className="cf-legend" aria-hidden="true">
+          <span className="cf-legend__title">Congestion</span>
+          <span className="cf-legend__scale" />
+          <span className="cf-legend__ends">
+            <span>free</span>
+            <span>jammed</span>
+          </span>
+          <span className="cf-legend__note">Moving dots are traffic, at measured speeds</span>
+        </div>
+
         <header className="cf-map__nav">
           <Link to="/" className="flex items-center gap-2">
             <span className="grid size-9 place-items-center rounded-full bg-gradient-brand text-primary-foreground">
