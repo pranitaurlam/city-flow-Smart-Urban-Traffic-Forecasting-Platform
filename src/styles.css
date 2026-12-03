@@ -2032,3 +2032,268 @@
 .cf-ride-cta:hover {
   box-shadow: 0 10px 30px color-mix(in oklab, var(--signal-free) 20%, transparent);
 }
+
+/* ===========================================================================
+   Bengaluru data map
+   A dark analysis surface: the network carries the colour, the panels carry
+   the numbers. Deliberately restrained — this is a measurement, not a scene.
+   ======================================================================== */
+
+.cf-map {
+  position: relative;
+  background: #070b12;
+  /* Dark-on-light regardless of the theme toggle: the map behind it is black. */
+  --foreground: oklch(0.969 0.007 260.7);
+  --muted-foreground: oklch(0.7 0.022 262);
+  --border: oklch(1 0 0 / 12%);
+  color: var(--foreground);
+}
+
+.cf-map__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.cf-map-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #070b12;
+}
+
+/* Stands in until the network is parsed and drawn. */
+.cf-map-poster {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 46%, color-mix(in oklab, #1b3a57 55%, transparent), transparent 58%),
+    #070b12;
+}
+
+.cf-map__content {
+  position: relative;
+  z-index: 1;
+}
+
+.cf-map__nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 4vw, 3.5rem);
+  background: linear-gradient(to bottom, #070b12 20%, transparent);
+}
+
+.cf-map__panel,
+.cf-map__footer {
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Alternate sides so the map is never permanently covered. */
+.cf-map__panel:nth-of-type(even) {
+  justify-content: flex-end;
+}
+
+.cf-card {
+  max-width: 27rem;
+  border: 1px solid oklch(1 0 0 / 11%);
+  border-radius: var(--radius-xl);
+  background: oklch(0.16 0.02 258 / 82%);
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: 0 28px 70px oklch(0 0 0 / 60%);
+}
+
+.cf-card--wide {
+  max-width: 34rem;
+}
+
+.cf-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.cf-dot {
+  height: 0.55rem;
+  width: 0.55rem;
+  border-radius: 9999px;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.cf-title {
+  margin-top: 0.8rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.022em;
+}
+
+.cf-heading {
+  margin-top: 0.7rem;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.cf-body {
+  margin-top: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+/* Measured figures. Tabular numerals so columns align down the page. */
+.cf-stats {
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.cf-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cf-stat__label {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.cf-stat__value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-stat__unit {
+  margin-left: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.cf-note {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.cf-note strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Forecast vs actual */
+.cf-forecast {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: oklch(1 0 0 / 4%);
+  padding: 0.75rem 0.85rem 0.6rem;
+}
+
+.cf-forecast__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.cf-forecast__model {
+  color: var(--signal-free);
+}
+
+.cf-forecast__table {
+  margin-top: 0.6rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+
+.cf-forecast__table th {
+  padding-bottom: 0.35rem;
+  text-align: right;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.cf-forecast__table th:first-child,
+.cf-forecast__table td:first-child {
+  text-align: left;
+}
+
+.cf-forecast__table td {
+  padding: 0.28rem 0;
+  text-align: right;
+  border-top: 1px solid oklch(1 0 0 / 7%);
+}
+
+/* A prediction within the model's own error bar. */
+.cf-forecast__table td.is-close {
+  color: var(--signal-free);
+}
+
+.cf-scrollhint {
+  margin-top: 1.6rem;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  animation: cf-tour-hint 2.4s ease-in-out infinite;
+}
+
+.cf-attribution {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.cf-attribution a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-scrollhint {
+    animation: none;
+  }
+}
