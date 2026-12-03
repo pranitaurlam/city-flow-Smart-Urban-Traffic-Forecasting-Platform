@@ -161,6 +161,7 @@ function Showcase() {
           <span className="cf-legend__scale" />
           <span className="cf-legend__ends">
             <span>free</span>
+            <span>slow</span>
             <span>jammed</span>
           </span>
           <span className="cf-legend__note">Moving dots are traffic, at measured speeds</span>

@@ -19,7 +19,9 @@ import * as THREE from "three";
 
 import {
   CORRIDORS,
+  congestionAt,
   congestionColour,
+  measurementConfidence,
   project,
   type AreaStats,
   type RoadNetwork,
@@ -36,58 +38,18 @@ const ROAD_BASE = "#1d5c45";
  * ------------------------------------------------------------------ */
 
 /**
- * Every OSM way as a line segment pair, in one buffer.
+ * The whole network, every segment coloured by traffic.
+ *
+ * Previously the network was drawn dim and only eight small patches around
+ * the corridor centres were coloured, so the map read as empty. Now every
+ * segment takes an interpolated congestion value, which is what makes the
+ * city legible as traffic rather than as a wire drawing.
  *
  * 3,248 ways would be 3,248 draw calls as individual lines. Flattened into a
  * single LineSegments geometry it is one, which is what makes a network this
  * size affordable at all.
- *
- * Road class drives brightness: motorways and trunk roads read brighter than
- * primaries, so the shape of the city comes through rather than a flat mesh.
  */
-function RoadNetworkLines({ network }: { network: RoadNetwork }) {
-  const geometry = useMemo(() => {
-    const positions: number[] = [];
-    const colours: number[] = [];
-    const base = new THREE.Color(ROAD_BASE);
-    const colour = new THREE.Color();
-
-    for (const way of network.ways) {
-      // Brighter for bigger roads: 1 primary, 2 trunk, 3 motorway.
-      const lift = way.r === 3 ? 1.9 : way.r === 2 ? 1.35 : 0.85;
-      colour.copy(base).multiplyScalar(lift);
-
-      for (let i = 0; i + 3 < way.c.length; i += 2) {
-        const [ax, az] = project(way.c[i]!, way.c[i + 1]!);
-        const [bx, bz] = project(way.c[i + 2]!, way.c[i + 3]!);
-        positions.push(ax, 0, az, bx, 0, bz);
-        colours.push(colour.r, colour.g, colour.b, colour.r, colour.g, colour.b);
-      }
-    }
-
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    geo.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
-    return geo;
-  }, [network]);
-
-  useLayoutEffect(() => () => geometry.dispose(), [geometry]);
-
-  return (
-    <lineSegments geometry={geometry}>
-      <lineBasicMaterial vertexColors transparent opacity={0.85} toneMapped={false} />
-    </lineSegments>
-  );
-}
-
-/**
- * Roads within reach of a corridor, recoloured by that corridor's congestion.
- *
- * This is the point of the whole scene: the measured figure for a corridor is
- * painted onto the actual roads it was measured on, rather than onto a bar
- * chart sitting beside a map.
- */
-function CorridorRoads({
+function RoadNetworkLines({
   network,
   stats,
 }: {
@@ -98,55 +60,49 @@ function CorridorRoads({
     const positions: number[] = [];
     const colours: number[] = [];
     const colour = new THREE.Color();
-
-    /** Roads inside this radius of a corridor centre take its colour. */
-    const REACH = 13;
+    const unmeasured = new THREE.Color(ROAD_BASE);
 
     const centres = CORRIDORS.map((c) => {
       const [x, z] = project(c.lat, c.lon);
       const stat = stats.get(c.slug);
-      return { x, z, pct: stat?.avg_congestion_pct ?? null };
-    }).filter((c) => c.pct !== null);
-
-    if (!centres.length) return null;
+      return stat ? { x, z, pct: stat.avg_congestion_pct } : null;
+    }).filter((c): c is { x: number; z: number; pct: number } => c !== null);
 
     for (const way of network.ways) {
+      // Bigger roads read brighter, so the shape of the city comes through.
+      const lift = way.r === 3 ? 1.35 : way.r === 2 ? 1.1 : 0.82;
+
       for (let i = 0; i + 3 < way.c.length; i += 2) {
         const [ax, az] = project(way.c[i]!, way.c[i + 1]!);
         const [bx, bz] = project(way.c[i + 2]!, way.c[i + 3]!);
         const mx = (ax + bx) / 2;
         const mz = (az + bz) / 2;
 
-        // Nearest corridor, if any is close enough to claim this segment.
-        let best: (typeof centres)[number] | null = null;
-        let bestDistance = REACH;
-        for (const c of centres) {
-          const d = Math.hypot(c.x - mx, c.z - mz);
-          if (d < bestDistance) {
-            bestDistance = d;
-            best = c;
-          }
+        const pct = centres.length ? congestionAt(mx, mz, centres) : null;
+        if (pct === null) {
+          colour.copy(unmeasured).multiplyScalar(lift);
+        } else {
+          // Fade toward the unmeasured colour far from any corridor, rather
+          // than claiming the same confidence everywhere.
+          const confidence = measurementConfidence(mx, mz, centres);
+          colour
+            .set(congestionColour(pct))
+            .lerp(unmeasured, 1 - confidence)
+            .multiplyScalar(lift * (0.55 + confidence * 0.85));
         }
-        if (!best) continue;
 
-        // Fade out toward the edge of the corridor, so it does not end in a
-        // hard circle.
-        const strength = 1 - bestDistance / REACH;
-        colour.set(congestionColour(best.pct ?? 0)).multiplyScalar(0.35 + strength * 0.9);
-        positions.push(ax, 0.6, az, bx, 0.6, bz);
+        positions.push(ax, 0, az, bx, 0, bz);
         colours.push(colour.r, colour.g, colour.b, colour.r, colour.g, colour.b);
       }
     }
 
-    if (!positions.length) return null;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
     geo.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
     return geo;
   }, [network, stats]);
 
-  useLayoutEffect(() => () => geometry?.dispose(), [geometry]);
-  if (!geometry) return null;
+  useLayoutEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
     <lineSegments geometry={geometry}>
@@ -258,8 +214,7 @@ export default function NetworkScene({
         <meshBasicMaterial color={GROUND} />
       </mesh>
 
-      <RoadNetworkLines network={network} />
-      <CorridorRoads network={network} stats={stats} />
+      <RoadNetworkLines network={network} stats={stats} />
       {/* What each area is actually known for, where it actually is. */}
       <CorridorLandmarks stats={stats} active={active} reducedMotion={reducedMotion} />
       {/* The traffic itself, moving at the speeds the dataset measured. */}
